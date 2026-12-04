@@ -17,7 +17,7 @@ html {
 
 body {
   margin: 0;
-  min-height: 100%;
+  height: 100%;
   background: var(--color-cloud);
   color: var(--color-navy);
   font-family: var(--font-sans);
@@ -40,6 +40,45 @@ html[dir="rtl"] body {
 
 #root {
   min-height: 100svh;
+  container-type: inline-size;
+}
+
+.evolve-shell {
+  --evolve-chat-compact-height: min(46rem, 74vh);
+  --evolve-chat-expanded-height: min(60rem, calc(100vh - 6rem));
+}
+
+@supports (height: 100svh) {
+  .evolve-shell {
+    --evolve-chat-compact-height: min(46rem, 74svh);
+    --evolve-chat-expanded-height: min(60rem, calc(100svh - 6rem));
+  }
+}
+
+#conversation {
+  height: var(--evolve-chat-compact-height);
+  max-height: 100%;
+}
+
+#conversation[data-expanded="true"] {
+  height: var(--evolve-chat-expanded-height);
+}
+
+@container (max-width: 39.999rem) {
+  .evolve-shell {
+    max-height: 100vh;
+    max-height: 100svh;
+    overflow: hidden;
+    --evolve-chat-expanded-height: min(60rem, calc(100svh - 2rem));
+  }
+
+  .evolve-shell > main {
+    overflow-y: auto;
+  }
+
+  .evolve-shell[data-chat-expanded="true"] > header {
+    display: none;
+  }
 }
 
 #quiz[data-generation="4"] {
@@ -102,7 +141,8 @@ article[data-generation="5"] {
     transition:
       background-color 160ms ease,
       border-color 160ms ease,
-      box-shadow 160ms ease;
+      box-shadow 160ms ease,
+      height 300ms ease;
   }
 
   .evolve-notice {
