@@ -186,3 +186,14 @@ describe("engines follow the selected language", () => {
     expect(`${english.text}\n${arabic.text}`).toMatch(/[\u0600-\u06FF]/);
   });
 });
+
+describe("conversation expand copy", () => {
+  it("has Expand and Collapse in every locale and keeps Hassaniya distinct", () => {
+    for (const locale of ["en", "fr", "ar", "mey"] as const) {
+      expect(t(locale, "expandConversation").trim()).not.toBe("");
+      expect(t(locale, "collapseConversation").trim()).not.toBe("");
+    }
+    expect(t("mey", "expandConversation")).not.toBe(t("ar", "expandConversation"));
+    expect(t("mey", "collapseConversation")).not.toBe(t("ar", "collapseConversation"));
+  });
+});
