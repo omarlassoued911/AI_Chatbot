@@ -80,12 +80,12 @@ For an offline demonstration, use the production build: `npm run build` then `np
 
 ## Putting EVOLVE online
 
-`dist/` is a plain static site (25 files, none above 20 MiB) and needs HTTPS for offline mode and the AI pack. With Cloudflare Pages (free):
+`dist/` is a plain static site (25 files, none above 20 MiB) and needs HTTPS for offline mode and the AI pack. With Cloudflare Workers static assets (free):
 
 ```bash
 npm run build                                           # no museum origin yet: museum messages stay off
-npx wrangler login                                      # opens the browser once
-npx wrangler pages deploy dist --project-name evolve    # prints the https:// address
+npx wrangler@4 login                                    # opens the browser once
+npx wrangler@4 deploy --assets ./dist --name evolve --compatibility-date 2026-12-01    # prints the https:// address
 ```
 
 Until the museum origin is known, the online copy stays on Generation 1 (fail closed). After the museum team confirms their origin, rebuild with `VITE_MUSEUM_ORIGIN` set and deploy again.

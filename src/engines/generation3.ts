@@ -257,10 +257,10 @@ function relationSentence(entry: KnowledgeEntry, related: KnowledgeEntry | undef
   if (link && isFictional(related)) {
     return line(
       locale,
-      ` ${fictionLabel(locale)} The museum database records a narrative link to ${related.title}. That link is not evidence that the scenario happened.`,
-      ` ${fictionLabel(locale)} La base du musée enregistre un lien narratif vers ${title}. Ce lien n’est pas une preuve que le scénario a eu lieu.`,
-      ` ${fictionLabel(locale)} تسجل قاعدة المتحف صلة سردية إلى ${title}. هذه الصلة ليست دليلًا على أن السيناريو وقع.`,
-      ` ${fictionLabel(locale)} قاعدة المتحف تسجل ربط حكاية مع ${title}. هاذ الربط ما هوش دليل إن السيناريو صار.`,
+      ` ${fictionLabel(locale, title)} The museum database records a narrative link to ${related.title}. That link is not evidence that the scenario happened.`,
+      ` ${fictionLabel(locale, title)} La base du musée enregistre un lien narratif vers ${title}. Ce lien n’est pas une preuve que le scénario a eu lieu.`,
+      ` ${fictionLabel(locale, title)} تسجل قاعدة المتحف صلة سردية إلى ${title}. هذه الصلة ليست دليلًا على أن السيناريو وقع.`,
+      ` ${fictionLabel(locale, title)} قاعدة المتحف تسجل ربط حكاية مع ${title}. هاذ الربط ما هوش دليل إن السيناريو صار.`,
     );
   }
   if (link) {

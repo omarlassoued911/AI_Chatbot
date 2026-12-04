@@ -319,7 +319,7 @@ function recordedLinks(entries: readonly KnowledgeEntry[], locale: Locale): stri
         ? link.relation === "contribution_documentee"
           ? `${entry.title} records a documented contribution to ${related.title}.`
           : isFictional(related)
-            ? `${fictionLabel(locale)} ${entry.title} has a narrative link to ${related.title}. That link is not evidence that the scenario happened.`
+            ? `${fictionLabel(locale, related.title)} ${entry.title} has a narrative link to ${related.title}. That link is not evidence that the scenario happened.`
             : `${entry.title} records a narrative link to ${related.title}. That link is not a demonstrated cause.`
         : sameField
           ? `${entry.title} lists ${related.title}; both are filed under ${entry.category}.`
@@ -330,7 +330,7 @@ function recordedLinks(entries: readonly KnowledgeEntry[], locale: Locale): stri
         ? link.relation === "contribution_documentee"
           ? `${left} enregistre une contribution documentée vers ${right}.`
           : isFictional(related)
-            ? `${fictionLabel(locale)} ${left} a un lien narratif vers ${right}. Ce lien n’est pas une preuve que le scénario a eu lieu.`
+            ? `${fictionLabel(locale, right)} ${left} a un lien narratif vers ${right}. Ce lien n’est pas une preuve que le scénario a eu lieu.`
             : `${left} enregistre un lien narratif vers ${right}. Ce lien n’est pas une cause démontrée.`
         : sameField
           ? `${left} liste ${right} ; les deux sont classés sous ${entry.category}.`
@@ -339,7 +339,7 @@ function recordedLinks(entries: readonly KnowledgeEntry[], locale: Locale): stri
         ? link.relation === "contribution_documentee"
           ? `${left} يسجل مساهمة موثقة نحو ${right}.`
           : isFictional(related)
-            ? `${fictionLabel(locale)} لدى ${left} صلة سردية إلى ${right}. هذه الصلة ليست دليلًا على أن السيناريو وقع.`
+            ? `${fictionLabel(locale, right)} لدى ${left} صلة سردية إلى ${right}. هذه الصلة ليست دليلًا على أن السيناريو وقع.`
             : `${left} يسجل صلة سردية إلى ${right}. هذه الصلة ليست سببًا مثبتًا.`
         : sameField
           ? `${left} يسرد ${right}؛ وكلاهما مصنف تحت ${entry.category}.`
@@ -348,7 +348,7 @@ function recordedLinks(entries: readonly KnowledgeEntry[], locale: Locale): stri
         ? link.relation === "contribution_documentee"
           ? `${left} يسجل مساهمة متثبتة مع ${right}.`
           : isFictional(related)
-            ? `${fictionLabel(locale)} ${left} عندو ربط حكاية مع ${right}. هاذ الربط ما هوش دليل إن السيناريو صار.`
+            ? `${fictionLabel(locale, right)} ${left} عندو ربط حكاية مع ${right}. هاذ الربط ما هوش دليل إن السيناريو صار.`
             : `${left} يسجل ربط حكاية مع ${right}. هاذ الربط ما هوش سبب متبت.`
         : sameField
           ? `${left} يذكر ${right}؛ والاثنين مصنفين تحت ${entry.category}.`

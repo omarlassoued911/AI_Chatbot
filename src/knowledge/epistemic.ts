@@ -6,7 +6,20 @@ export function isFictional(entry: KnowledgeEntry): boolean {
   return entry.epistemicStatus === "fictional_scenario";
 }
 
-export function fictionLabel(locale: Locale): string {
+/**
+ * The fiction disclosure. Pass `title` when the fictional entry is not the subject of the reply (a
+ * linked entry), otherwise "This is a fictional scenario" reads as if it described the real subject.
+ */
+export function fictionLabel(locale: Locale, title?: string): string {
+  if (title) {
+    return line(
+      locale,
+      `“${title}” is a fictional scenario in the museum timeline, not a documented achievement.`,
+      `« ${title} » est un scénario fictif du musée, pas une réalisation documentée.`,
+      `«${title}» سيناريو خيالي في المتحف، وليس إنجازًا موثقًا.`,
+      `«${title}» سيناريو متخيل في المتحف، ما هوش حاجة متثبتة صارت.`,
+    );
+  }
   return line(
     locale,
     "This is a fictional scenario in the museum timeline, not a documented achievement.",

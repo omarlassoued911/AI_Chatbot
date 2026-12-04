@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { HASSANIYA_GAP } from "../i18n/line.ts";
-import { citeSources, sourceDetail, sourceHeading } from "../knowledge/epistemic.ts";
+import { citeSources, fictionLabel, sourceDetail, sourceHeading } from "../knowledge/epistemic.ts";
 import { museumRecord } from "../knowledge/museum.ts";
 import { getKnowledgeEntry, searchKnowledge } from "../knowledge/search.ts";
 import { QUIZ_STORAGE_KEY } from "../quizzes/store.ts";
@@ -54,6 +54,22 @@ describe("factual reliability", () => {
     expect(narrative.coverage).toBe("partial");
     expect(narrative.text).toContain("not evidence that the scenario happened");
     expect(narrative.sections?.find((section) => section.kind === "fact")?.body).toContain("fictional scenario");
+  });
+
+  it("names the linked fictional entry instead of calling the real subject fictional", () => {
+    for (const locale of ["en", "fr", "ar", "mey"] as const) {
+      for (const engine of [generation3, generation4, generation5]) {
+        for (const question of ["AlphaFold", "CRISPR"]) {
+          const reply = ask(engine, question, [], locale);
+          const real = getKnowledgeEntry(reply.knowledgeEntryIds?.[0] ?? "");
+          expect(real?.epistemicStatus).not.toBe("fictional_scenario");
+          const everything = [reply.text, ...(reply.sections ?? []).map((section) => section.body)].join(" ");
+          expect(everything).not.toContain(fictionLabel(locale));
+          const disclosure = fictionLabel(locale, "|").split("|")[1] ?? "";
+          expect(everything).toContain(disclosure);
+        }
+      }
+    }
   });
 });
 

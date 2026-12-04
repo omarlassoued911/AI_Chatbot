@@ -634,10 +634,10 @@ function linkSentence(anchor: KnowledgeEntry, entry: KnowledgeEntry, locale: Loc
   if (isFictional(entry)) {
     return line(
       locale,
-      `${fictionLabel(locale)} ${anchor.title} has a narrative link to ${entry.title} (${entry.yearLabel}). That link is not evidence that the scenario happened.`,
-      `${fictionLabel(locale)} ${anchorTitle} a un lien narratif vers ${title} (${entry.yearLabel}). Ce lien n’est pas une preuve que le scénario a eu lieu.`,
-      `${fictionLabel(locale)} لدى ${anchorTitle} صلة سردية إلى ${title} (${entry.yearLabel}). هذه الصلة ليست دليلًا على أن السيناريو وقع.`,
-      `${fictionLabel(locale)} ${anchorTitle} عندو ربط حكاية مع ${title} (${entry.yearLabel}). هاذ الربط ما هوش دليل إن السيناريو صار.`,
+      `${fictionLabel(locale, title)} ${anchor.title} has a narrative link to ${entry.title} (${entry.yearLabel}). That link is not evidence that the scenario happened.`,
+      `${fictionLabel(locale, title)} ${anchorTitle} a un lien narratif vers ${title} (${entry.yearLabel}). Ce lien n’est pas une preuve que le scénario a eu lieu.`,
+      `${fictionLabel(locale, title)} لدى ${anchorTitle} صلة سردية إلى ${title} (${entry.yearLabel}). هذه الصلة ليست دليلًا على أن السيناريو وقع.`,
+      `${fictionLabel(locale, title)} ${anchorTitle} عندو ربط حكاية مع ${title} (${entry.yearLabel}). هاذ الربط ما هوش دليل إن السيناريو صار.`,
     );
   }
   if (link?.relation === "contribution_documentee") {
@@ -674,7 +674,7 @@ function learningPlanText(
 ): string {
   if (locale === "en") {
     const relatedStep = related
-      ? `${isFictional(related) ? `${fictionLabel("en")} ` : ""}Then open the related record ${related.title} and read this summary: ${related.summary}${isFictional(related) ? " This related record is not evidence that the scenario happened." : ""}`
+      ? `${isFictional(related) ? `${fictionLabel("en", related.title)} ` : ""}Then open the related record ${related.title} and read this summary: ${related.summary}${isFictional(related) ? " This related record is not evidence that the scenario happened." : ""}`
       : "The anchor lists no related entry, so the plan does not add another record.";
     return `Learning plan for ${anchor.title}. First, read the summary: ${anchor.summary} Second, read the context: ${anchor.historicalContext} Third, read why it matters: ${anchor.whyItMatters} ${relatedStep}`;
   }
@@ -684,7 +684,7 @@ function learningPlanText(
   const why = entryField(anchor, locale, "whyItMatters");
   const relatedTitle = related ? entryDisplayTitle(related, locale) : "";
   const relatedSummary = related ? entryField(related, locale, "summary") : "";
-  const relatedFiction = related && isFictional(related) ? `${fictionLabel(locale)} ` : "";
+  const relatedFiction = related && isFictional(related) ? `${fictionLabel(locale, relatedTitle)} ` : "";
   const relatedStep = related
     ? line(
         locale,
