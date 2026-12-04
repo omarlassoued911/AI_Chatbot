@@ -53,7 +53,10 @@ npm run build            # typecheck + production build into dist/
 npm run preview          # serve dist/ at http://127.0.0.1:4173/
 npm run embeddings:check # verify the neural vectors match the knowledge base
 npm run embeddings       # regenerate them after editing entries
+npm run check:browser    # full demo check in headless Chrome/Edge (~1 min, see below)
 ```
+
+`npm run check:browser` builds a test copy in a temporary folder and runs 29 checks in a real headless browser: service worker, AI pack download and neural label, a genuinely offline reload (the server is stopped), saved conversation and Gen 4/5 sections, all four languages and RTL, a 390 px mobile width, and rejection of an untrusted museum origin. It does not touch `dist/` or your normal browser profile. Run it before every demo.
 
 ## Demonstration
 

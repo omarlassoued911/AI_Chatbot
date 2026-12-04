@@ -11,7 +11,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "embeddings": "node scripts/generate-embeddings.mjs",
-    "embeddings:check": "node scripts/generate-embeddings.mjs --check"
+    "embeddings:check": "node scripts/generate-embeddings.mjs --check",
+    "check:browser": "node scripts/browser-check/run.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

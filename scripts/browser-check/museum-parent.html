@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>E2E museum parent</title></head>
+<body style="margin:0">
+<iframe id="evolve" style="width:1280px;height:1000px;border:0"></iframe>
+<script>
+  // Test stand-in for the museum page. It only uses the documented placeholder game IDs.
+  const params = new URLSearchParams(location.search);
+  const src = params.get("target") || "/";
+  const frame = document.getElementById("evolve");
+  frame.src = src;
+  const targetOrigin = new URL(src, location.href).origin;
+  const sessionId = "e2e-session";
+  let sequence = 0;
+  let ids = [];
+  window.log = [];
+  function send() {
+    sequence += 1;
+    frame.contentWindow.postMessage({
+      type: "MUSEUM_PROGRESS_UPDATE", version: 1,
+      eventId: "evt-" + sequence + "-" + Date.now(), sessionId, sequence,
+      sentAt: new Date().toISOString(),
+      payload: { completedGameIds: ids, completedGames: ids.length, currentGeneration: ids.length + 1 },
+    }, targetOrigin);
+  }
+  window.setGames = (count) => {
+    ids = Array.from({ length: count }, (_, index) => "game-example-" + (index + 1));
+    send();
+  };
+  window.addEventListener("message", (event) => {
+    if (event.source !== frame.contentWindow) return;
+    window.log.push(event.data);
+    if (event.data && event.data.type === "EVOLVE_READY" && ids.length > 0) send();
+  });
+</script>
+</body>
+</html>
