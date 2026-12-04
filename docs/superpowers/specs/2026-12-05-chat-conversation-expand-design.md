@@ -65,6 +65,28 @@ The app shell becomes the layout container:
 - The shell no longer uses `min-h-svh`; standalone height still comes from
   `#root { min-height: 100svh }`. A host can size the shell directly.
 
+### Small containers (widget frame)
+
+A narrow container must behave like a widget, not like a page that grows past
+its frame. Below `40rem` the shell switches to a frame-sized mode:
+
+- `.evolve-shell` is capped at `100svh` and scrolls `main` internally, so the
+  host page does not grow when the chat is taller than the frame.
+- The site header becomes a compact row: the tagline is hidden below `40rem`
+  and the logo, language selector, and connection status stay visible.
+- While the conversation is expanded, the site header is hidden entirely so
+  the chat can use the frame height. Collapsing restores it.
+- The expanded height cap becomes `min(60rem, calc(100svh - 2rem))` in this
+  mode, matching the space actually available inside the frame.
+- The composer footer switches to a row at `26rem` so the status text and Send
+  button do not stack in a 390–420px widget.
+- `#root` is the outer query container for these shell-level rules; the shell
+  remains the query container for the content grid.
+- If a host is shorter than the panel's `min-h-[22rem]` floor, `main` scrolls.
+
+The shell carries `data-chat-expanded="true|false"` so the small-container
+header rule can follow the conversation state without a second React tree.
+
 ### Panel height
 
 Height is expressed through two CSS custom properties on `.evolve-shell`:
@@ -136,7 +158,10 @@ overrides the height properties is a future integration decision.
   and message-list heights, `aria-expanded` state, and the sidebar position.
 - Container check: narrow the shell (or `#root`) to a widget width while the
   browser stays wide, and confirm the grid stacks and the sidebar moves below.
-- Narrow viewport (≈390px) and RTL locale check.
+- Widget frame check: embed at ≈418×598 and ≈320×598; confirm the shell stays
+  inside the frame, the site header hides while expanded, the message list has
+  usable height, and there is no horizontal overflow.
+- Narrow viewport (≈390px and ≈360×600) and RTL locale check.
 - Keyboard: Tab to the button, Enter/Space toggles, focus stays on the button.
 - Reduced motion: emulate `prefers-reduced-motion: reduce` and confirm the
   height change is not animated.
