@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #101d3a;
+  --color-gold: #eac531;
+  --color-cloud: #f4f6fa;
+  --color-panel: #243b63;
+  --color-slate: #64748b;
+  --color-electric: #4f8cff;
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, "Courier New", monospace;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--color-cloud);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+html[dir="rtl"] body {
+  font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", sans-serif;
+  line-height: 1.7;
+}
+
+.bidi-plain {
+  unicode-bidi: plaintext;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 2px;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+#quiz[data-generation="4"] {
+  background: #1a2c4e;
+  color: #f4f6fa;
+  border-color: #4f8cff;
+}
+
+#quiz[data-generation="5"] {
+  background:
+    radial-gradient(circle at 100% 0, rgba(234, 197, 49, 0.16), transparent 32%),
+    #101d3a;
+  color: #f4f6fa;
+  border-color: #eac531;
+}
+
+#quiz[data-generation="4"] label,
+#quiz[data-generation="4"] li,
+#quiz[data-generation="5"] label,
+#quiz[data-generation="5"] li {
+  color: #101d3a;
+}
+
+#quiz[data-generation="4"] .quiz-back,
+#quiz[data-generation="5"] .quiz-back {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #f4f6fa;
+}
+
+#conversation[data-generation="4"] {
+  background: #1a2c4e;
+  color: #f4f6fa;
+  border-color: #4f8cff;
+}
+
+#conversation[data-generation="5"] {
+  background:
+    radial-gradient(circle at 100% 0, rgba(234, 197, 49, 0.16), transparent 32%),
+    #101d3a;
+  color: #f4f6fa;
+  border-color: #eac531;
+}
+
+article[data-generation="4"] {
+  background: #e8f0ff;
+  border-color: #4f8cff;
+}
+
+article[data-generation="5"] {
+  background: #fff8e8;
+  border-color: #eac531;
+}
+
+#conversation[data-evolving="true"] {
+  box-shadow: 0 0 0 3px var(--color-gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #conversation {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .evolve-notice {
+    animation: evolve-in 280ms ease;
+  }
+}
+
+@keyframes evolve-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

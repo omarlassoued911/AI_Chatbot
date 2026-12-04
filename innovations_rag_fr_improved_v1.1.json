@@ -1,0 +1,1458 @@
+{
+  "nom": "Nuit de l'Info — Innovations 2006-2046",
+  "langue": "fr",
+  "version": "1.1",
+  "description": "Base de connaissances structurée pour un assistant de musée et un système RAG. Les nœuds H décrivent des événements et innovations historiques documentés ; les nœuds F sont des scénarios futurs fictionnels. Les métadonnées multilingues améliorent la recherche sans remplacer la validation humaine des traductions.",
+  "schema": {
+    "innovation": {
+      "id": "identifiant stable",
+      "year": "année repère",
+      "type": "historique ou fiction_future",
+      "title_fr": "titre français",
+      "innovation_fr": "résumé court",
+      "description_fr": "description détaillée",
+      "impact_fr": "impact",
+      "jeu": "brief du mini-jeu",
+      "relations": "liens narratifs",
+      "tags": "mots-clés",
+      "slug": "slug stable pour les URL et l'identification lisible",
+      "i18n": "titres et résumés localisés (en, fr, ar, mey ; mey à valider)",
+      "search_metadata": "alias et mots-clés multilingues destinés à la recherche",
+      "sources": "liste de références documentaires avec URL et type",
+      "epistemic_status": "historical ou fictional_scenario",
+      "game_status": "defined ou not_defined"
+    }
+  },
+  "notes_importantes": [
+    "Les nœuds sont à afficher par année croissante ; l’ordre narratif initial peut différer de l’ordre chronologique.",
+    "Les nœuds H sont historiques. Les nœuds F sont des projections fictionnelles et ne doivent jamais être présentés comme des faits ou des prédictions certaines.",
+    "2032 et 2035 sont des dates proposées pour organiser le récit ; 2040 pour l’axolotl et 2046 pour la ville sont des repères fictionnels du projet.",
+    "Les liens entre innovations historiques et nœuds futurs sont des relations narratives, pas des causalités scientifiques démontrées.",
+    "Les champs de recherche anglais, français et arabe sont des aides à la recherche. Les formulations Hassaniya doivent être rédigées ou validées par un locuteur compétent avant publication.",
+    "Les nouveaux nœuds historiques ajoutés dans la version 1.1 conservent un mini-jeu à définir : jeu = null signifie qu’aucun brief de mini-jeu n’est fourni dans cette base.",
+    "Les URL de sources sont des références documentaires ; le chatbot doit citer uniquement les sources pertinentes pour l’affirmation utilisée."
+  ],
+  "innovations": [
+    {
+      "id": "H01",
+      "slug": "cloud-computing",
+      "year": 2006,
+      "type": "historique",
+      "title_fr": "Le cloud computing",
+      "innovation_fr": "L’accès à des ressources informatiques — serveurs, stockage et services — à la demande, via Internet, sans devoir gérer toute l’infrastructure localement.",
+      "description_fr": "Le cloud computing transforme l’informatique en service flexible : les ressources peuvent être provisionnées, adaptées à la charge et facturées selon l’usage. Il facilite le déploiement d’applications et la gestion de grandes infrastructures. 2006 est ici un repère narratif associé à l’essor des services cloud modernes, et non l’année où toute l’idée du cloud a été inventée.",
+      "impact_fr": "Accélération du développement et du déploiement logiciel, capacité de mise à l’échelle, dépendance accrue aux fournisseurs et nouveaux enjeux de sécurité, disponibilité, coût et consommation énergétique.",
+      "jeu": {
+        "titre_fr": "Cloud : Réparez le cluster",
+        "genre_fr": "Puzzle de débogage technique",
+        "objectif_fr": "Réparer un cluster cloud affecté par un problème précis.",
+        "scenarios_fr": [
+          "Fuite de données",
+          "Service surchargé",
+          "Nœud défaillant",
+          "Base de données exposée"
+        ],
+        "mecanique_fr": [
+          "Inspecter les journaux et l’architecture",
+          "Identifier la cause du problème",
+          "Modifier la configuration, les permissions, les règles réseau ou les paramètres du service",
+          "Déployer les corrections",
+          "Lancer des tests de validation"
+        ],
+        "score_fr": [
+          "Sécurité",
+          "Disponibilité",
+          "Performance",
+          "Coût"
+        ],
+        "note_fr": "Le joueur doit réellement diagnostiquer et configurer un système, pas seulement répondre à un quiz de cybersécurité."
+      },
+      "relations": [
+        {
+          "type": "contribution_narrative",
+          "cible": "H04",
+          "description_fr": "Dans le récit du projet, l’infrastructure cloud contribue à rendre possible le développement de systèmes d’IA à grande échelle."
+        }
+      ],
+      "tags": [
+        "cloud",
+        "infrastructure",
+        "serveurs",
+        "stockage",
+        "réseau",
+        "sécurité",
+        "scalabilité",
+        "2006"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Cloud computing",
+          "summary": "On-demand access to computing resources such as servers, storage and services over a network."
+        },
+        "fr": {
+          "title": "Le cloud computing",
+          "summary": "L’accès à des ressources informatiques — serveurs, stockage et services — à la demande, via Internet, sans devoir gérer toute l’infrastructure localement."
+        },
+        "ar": {
+          "title": "الحوسبة السحابية",
+          "summary": "إتاحة موارد الحوسبة مثل الخوادم والتخزين والخدمات عند الطلب عبر الشبكة."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "cloud services",
+            "cloud infrastructure",
+            "on-demand computing",
+            "Amazon EC2"
+          ],
+          "fr": [
+            "informatique en nuage",
+            "services cloud",
+            "infrastructure cloud",
+            "Amazon EC2"
+          ],
+          "ar": [
+            "الحوسبة عبر الإنترنت",
+            "الخدمات السحابية",
+            "البنية التحتية السحابية"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "virtual servers",
+            "storage",
+            "scalability",
+            "on-demand infrastructure"
+          ],
+          "fr": [
+            "serveurs virtuels",
+            "stockage",
+            "élasticité",
+            "infrastructure à la demande"
+          ],
+          "ar": [
+            "الخوادم الافتراضية",
+            "التخزين",
+            "قابلية التوسع",
+            "الموارد عند الطلب"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/aws/ec2-instance-history/",
+          "kind": "reference",
+          "verified_for": "historical_claims"
+        }
+      ],
+      "epistemic_status": "historical",
+      "game_status": "defined"
+    },
+    {
+      "id": "H05",
+      "slug": "iphone-multitouch-smartphone",
+      "year": 2007,
+      "type": "historique",
+      "title_fr": "L’iPhone et l’essor du smartphone tactile",
+      "innovation_fr": "Présenté en janvier 2007, l’iPhone réunit téléphone mobile, lecteur multimédia et accès à Internet dans une interface reposant sur un grand écran Multi-Touch.",
+      "description_fr": "L’iPhone annoncé par Apple en janvier 2007 a contribué à populariser une nouvelle approche du smartphone : écran tactile multipoint, navigateur web, cartes, messagerie et logiciels intégrés. Il n’a pas inventé à lui seul le téléphone intelligent ni l’écran tactile, mais il a fortement influencé la conception et l’usage des smartphones modernes.",
+      "impact_fr": "Transformation des usages mobiles, développement des écosystèmes d’applications et généralisation de l’accès aux services numériques depuis un appareil de poche.",
+      "jeu": null,
+      "relations": [
+        {
+          "type": "contexte_narratif",
+          "cible": "H01",
+          "description_fr": "Les smartphones deviennent des interfaces majeures d’accès aux services et infrastructures connectés."
+        }
+      ],
+      "tags": [
+        "iPhone",
+        "smartphone",
+        "Multi-Touch",
+        "téléphone mobile",
+        "Internet mobile",
+        "Apple",
+        "2007"
+      ],
+      "i18n": {
+        "en": {
+          "title": "The iPhone and the rise of the touchscreen smartphone",
+          "summary": "Introduced in January 2007, the iPhone combined a mobile phone, media player and Internet access in a Multi-Touch interface."
+        },
+        "fr": {
+          "title": "L’iPhone et l’essor du smartphone tactile",
+          "summary": "Présenté en janvier 2007, l’iPhone réunit téléphone mobile, lecteur multimédia et accès à Internet dans une interface Multi-Touch."
+        },
+        "ar": {
+          "title": "آيفون وانتشار الهواتف الذكية ذات الشاشات اللمسية",
+          "summary": "قُدّم آيفون في يناير 2007 وجمع الهاتف المحمول ومشغل الوسائط والاتصال بالإنترنت ضمن واجهة متعددة اللمس."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "iPhone",
+            "Apple smartphone",
+            "Multi-Touch phone"
+          ],
+          "fr": [
+            "iPhone",
+            "smartphone Apple",
+            "téléphone Multi-Touch"
+          ],
+          "ar": [
+            "آيفون",
+            "هاتف أبل الذكي",
+            "الهاتف متعدد اللمس"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "touchscreen",
+            "mobile computing",
+            "mobile internet",
+            "apps"
+          ],
+          "fr": [
+            "écran tactile",
+            "informatique mobile",
+            "Internet mobile",
+            "applications"
+          ],
+          "ar": [
+            "شاشة لمسية",
+            "الحوسبة المحمولة",
+            "الإنترنت عبر الهاتف",
+            "التطبيقات"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+          "kind": "primary_source",
+          "verified_for": "announcement_date_and_product_features"
+        }
+      ],
+      "epistemic_status": "historical",
+      "game_status": "not_defined"
+    },
+    {
+      "id": "H06",
+      "slug": "bitcoin-whitepaper-and-network",
+      "year": 2008,
+      "type": "historique",
+      "title_fr": "Bitcoin et la monnaie électronique pair-à-pair",
+      "innovation_fr": "Le livre blanc Bitcoin, publié en octobre 2008 sous le pseudonyme Satoshi Nakamoto, propose un système de monnaie électronique pair-à-pair fondé sur la cryptographie et une chaîne de preuve de travail.",
+      "description_fr": "Le document décrit un système permettant des transferts électroniques sans dépendre d’un intermédiaire financier central pour valider chaque paiement. Le réseau Bitcoin démarre en janvier 2009 avec la création du bloc genesis. L’identité réelle derrière le pseudonyme Satoshi Nakamoto n’est pas établie.",
+      "impact_fr": "Bitcoin a popularisé une nouvelle architecture de monnaie numérique décentralisée et a contribué à l’intérêt mondial pour les blockchains, les actifs numériques et les systèmes distribués. Ses usages, sa volatilité et ses coûts énergétiques font l’objet de débats.",
+      "jeu": null,
+      "relations": [
+        {
+          "type": "contexte_narratif",
+          "cible": "H01",
+          "description_fr": "Les réseaux distribués et les infrastructures numériques constituent un contexte technique commun, sans relation de dépendance directe."
+        }
+      ],
+      "tags": [
+        "Bitcoin",
+        "blockchain",
+        "monnaie numérique",
+        "pair-à-pair",
+        "cryptographie",
+        "Satoshi Nakamoto",
+        "2008",
+        "2009"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Bitcoin and peer-to-peer electronic cash",
+          "summary": "The Bitcoin white paper, published in October 2008 under the pseudonym Satoshi Nakamoto, proposed a peer-to-peer electronic cash system based on cryptography and proof of work."
+        },
+        "fr": {
+          "title": "Bitcoin et la monnaie électronique pair-à-pair",
+          "summary": "Le livre blanc Bitcoin, publié en octobre 2008 sous le pseudonyme Satoshi Nakamoto, propose un système de monnaie électronique pair-à-pair fondé sur la cryptographie et la preuve de travail."
+        },
+        "ar": {
+          "title": "بيتكوين والنقد الإلكتروني من نظير إلى نظير",
+          "summary": "اقترحت الورقة البيضاء لبيتكوين، المنشورة في أكتوبر 2008 باسم مستعار هو ساتوشي ناكاموتو، نظاماً للنقد الإلكتروني من نظير إلى نظير يعتمد على التشفير وإثبات العمل."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "Bitcoin",
+            "BTC",
+            "Bitcoin white paper",
+            "peer-to-peer electronic cash"
+          ],
+          "fr": [
+            "Bitcoin",
+            "BTC",
+            "livre blanc Bitcoin",
+            "monnaie pair-à-pair"
+          ],
+          "ar": [
+            "بيتكوين",
+            "الورقة البيضاء لبيتكوين",
+            "النقد الإلكتروني",
+            "الند للند"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "cryptocurrency",
+            "blockchain",
+            "cryptography",
+            "distributed ledger",
+            "proof of work"
+          ],
+          "fr": [
+            "cryptomonnaie",
+            "chaîne de blocs",
+            "cryptographie",
+            "registre distribué",
+            "preuve de travail"
+          ],
+          "ar": [
+            "عملة مشفرة",
+            "سلسلة الكتل",
+            "التشفير",
+            "دفتر موزع",
+            "إثبات العمل"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [
+        {
+          "url": "https://bitcoin.org/bitcoin.pdf",
+          "kind": "primary_source",
+          "verified_for": "white_paper_content"
+        },
+        {
+          "url": "https://nakamotoinstitute.org/library/bitcoin/",
+          "kind": "archival_copy",
+          "verified_for": "publication_date_and_white_paper_text"
+        }
+      ],
+      "epistemic_status": "historical",
+      "game_status": "not_defined"
+    },
+    {
+      "id": "H02",
+      "slug": "crispr-cas9",
+      "year": 2012,
+      "type": "historique",
+      "title_fr": "CRISPR-Cas9",
+      "innovation_fr": "Une méthode d’édition génomique permettant de cibler une séquence d’ADN et de la modifier à l’aide d’un système guidé, notamment la protéine Cas9.",
+      "description_fr": "CRISPR-Cas9 a rendu l’édition de séquences génétiques plus programmable et accessible à la recherche. La technologie a ouvert de nouvelles pistes en biologie, agriculture et médecine, tout en soulevant des questions de sécurité, d’éthique et d’effets hors cible.",
+      "impact_fr": "Accélération de la recherche génétique et potentiel de traitements ciblés. Les applications médicales réelles restent soumises à des validations scientifiques, cliniques et réglementaires.",
+      "jeu": {
+        "titre_fr": "CRISPR : Édition minimale",
+        "genre_fr": "Puzzle de séquences sous contraintes",
+        "objectif_fr": "À partir d’une séquence d’ADN simplifiée et d’une protéine cible, effectuer le moins de modifications possible pour obtenir le résultat demandé.",
+        "mecanique_fr": [
+          "Examiner la séquence ADN",
+          "Choisir les positions à modifier",
+          "Appliquer les changements dans le modèle simplifié",
+          "Traduire la séquence et tester le résultat",
+          "Optimiser la solution"
+        ],
+        "score_fr": [
+          "Nombre de modifications",
+          "Exactitude de la protéine obtenue dans le modèle",
+          "Modifications indésirables"
+        ],
+        "note_fr": "Utiliser un modèle simplifié mais scientifiquement cohérent. Le jeu ne doit pas prétendre réaliser une véritable édition génétique."
+      },
+      "relations": [
+        {
+          "type": "prerequis_narratif",
+          "cible": "F03",
+          "description_fr": "Dans la fiction du projet, les connaissances en édition génomique sont combinées à l’étude des gènes de l’axolotl pour imaginer des capacités de régénération humaine."
+        }
+      ],
+      "tags": [
+        "CRISPR",
+        "Cas9",
+        "ADN",
+        "génétique",
+        "biotechnologie",
+        "édition génomique",
+        "2012"
+      ],
+      "i18n": {
+        "en": {
+          "title": "CRISPR-Cas9 genome editing",
+          "summary": "A programmable gene-editing approach in which guide RNA directs the Cas9 enzyme to a chosen DNA sequence."
+        },
+        "fr": {
+          "title": "CRISPR-Cas9",
+          "summary": "Une méthode d’édition génomique permettant de cibler une séquence d’ADN et de la modifier à l’aide d’un système guidé, notamment la protéine Cas9."
+        },
+        "ar": {
+          "title": "تحرير الجينوم بتقنية كريسبر-كاس9",
+          "summary": "طريقة قابلة للبرمجة لتحرير الجينات، يوجّه فيها الحمض النووي الريبي المرشد إنزيم كاس9 إلى تسلسل محدد من الحمض النووي."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "CRISPR",
+            "CRISPR Cas9",
+            "gene editing",
+            "genome editing",
+            "programmable nuclease"
+          ],
+          "fr": [
+            "édition génomique",
+            "édition génétique",
+            "ciseaux moléculaires",
+            "CRISPR Cas9"
+          ],
+          "ar": [
+            "كريسبر",
+            "كريسبر كاس9",
+            "تحرير الجينات",
+            "تعديل الجينوم"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "DNA",
+            "guide RNA",
+            "Cas9",
+            "biotechnology",
+            "genetics"
+          ],
+          "fr": [
+            "ADN",
+            "ARN guide",
+            "Cas9",
+            "biotechnologie",
+            "génétique"
+          ],
+          "ar": [
+            "الحمض النووي",
+            "الرنا المرشد",
+            "كاس9",
+            "التكنولوجيا الحيوية",
+            "علم الوراثة"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1126/science.1225829",
+          "kind": "reference",
+          "verified_for": "historical_claims"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22745249/",
+          "kind": "reference",
+          "verified_for": "historical_claims"
+        }
+      ],
+      "epistemic_status": "historical",
+      "game_status": "defined"
+    },
+    {
+      "id": "H03",
+      "slug": "alphago",
+      "year": 2016,
+      "type": "historique",
+      "title_fr": "AlphaGo",
+      "innovation_fr": "Un système d’intelligence artificielle qui a combiné apprentissage profond et recherche arborescente pour jouer au Go à un niveau remarquable.",
+      "description_fr": "AlphaGo a marqué une étape majeure dans l’IA en démontrant qu’un système pouvait apprendre des représentations et stratégies complexes dans un jeu réputé difficile pour les machines. Sa victoire contre un joueur professionnel de premier plan a attiré l’attention sur les progrès de l’apprentissage automatique.",
+      "impact_fr": "Avancées et visibilité accrue de l’apprentissage profond, de l’apprentissage par renforcement et des systèmes capables de prendre des décisions dans des espaces complexes.",
+      "jeu": {
+        "titre_fr": "AlphaGo : Le défi du Go",
+        "genre_fr": "Jeu de stratégie sur plateau",
+        "mecanique_fr": [
+          "Jouer une véritable partie de Go sur un plateau 9×9 contre une IA",
+          "Placer des pierres noires et blanches",
+          "Capturer des pierres et construire du territoire",
+          "Gagner selon les règles du Go",
+          "Suivre un court tutoriel sur les concepts stratégiques d’AlphaGo"
+        ],
+        "note_fr": "Le jeu doit être un véritable Go, et non un jeu personnalisé vaguement inspiré du Go."
+      },
+      "relations": [
+        {
+          "type": "contribution_narrative",
+          "cible": "H04",
+          "description_fr": "Dans le récit du projet, les progrès de l’IA illustrés par AlphaGo, combinés à l’infrastructure cloud, participent à l’émergence des grands modèles de langage."
+        }
+      ],
+      "tags": [
+        "AlphaGo",
+        "intelligence artificielle",
+        "DeepMind",
+        "Go",
+        "apprentissage profond",
+        "stratégie",
+        "2016"
+      ],
+      "i18n": {
+        "en": {
+          "title": "AlphaGo",
+          "summary": "A Go-playing AI system combining deep neural networks, tree search and reinforcement learning."
+        },
+        "fr": {
+          "title": "AlphaGo",
+          "summary": "Un système d’intelligence artificielle qui a combiné apprentissage profond et recherche arborescente pour jouer au Go à un niveau remarquable."
+        },
+        "ar": {
+          "title": "ألفاغو",
+          "summary": "نظام ذكاء اصطناعي للعبة غو جمع بين الشبكات العصبية العميقة والبحث الشجري والتعلم المعزز."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "Alpha Go",
+            "DeepMind Go AI",
+            "Lee Sedol match",
+            "Move 37"
+          ],
+          "fr": [
+            "IA du jeu de Go",
+            "match contre Lee Sedol",
+            "coup 37"
+          ],
+          "ar": [
+            "ألفا غو",
+            "ذكاء ديب مايند للعبة غو",
+            "مباراة لي سيدول"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "Go",
+            "DeepMind",
+            "deep learning",
+            "reinforcement learning",
+            "tree search"
+          ],
+          "fr": [
+            "jeu de Go",
+            "DeepMind",
+            "apprentissage profond",
+            "apprentissage par renforcement",
+            "recherche arborescente"
+          ],
+          "ar": [
+            "لعبة غو",
+            "ديب مايند",
+            "التعلم العميق",
+            "التعلم المعزز",
+            "البحث الشجري"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [
+        {
+          "url": "https://deepmind.google/research/alphago/",
+          "kind": "reference",
+          "verified_for": "historical_claims"
+        },
+        {
+          "url": "https://deepmind.google/blog/deep-reinforcement-learning/",
+          "kind": "reference",
+          "verified_for": "historical_claims"
+        }
+      ],
+      "epistemic_status": "historical",
+      "game_status": "defined"
+    },
+    {
+      "id": "H07",
+      "slug": "transformer-architecture",
+      "year": 2017,
+      "type": "historique",
+      "title_fr": "L’architecture Transformer",
+      "innovation_fr": "L’architecture Transformer, présentée dans l’article « Attention Is All You Need », utilise des mécanismes d’attention et se passe de récurrence et de convolutions dans l’architecture proposée.",
+      "description_fr": "Publiée en 2017, cette architecture a montré une manière efficace de traiter des séquences, notamment pour la traduction automatique, en s’appuyant sur l’attention. Elle est devenue une base importante de nombreux grands modèles de langage et d’autres systèmes modernes d’IA, sans être à elle seule un modèle conversationnel.",
+      "impact_fr": "Elle a facilité l’entraînement parallèle de modèles puissants et a profondément influencé le traitement automatique des langues ainsi que l’évolution récente de l’IA générative.",
+      "jeu": null,
+      "relations": [
+        {
+          "type": "contribution_documentee",
+          "cible": "H04",
+          "description_fr": "Les grands modèles de langage conversationnels ultérieurs s’appuient largement sur des architectures de type Transformer."
+        }
+      ],
+      "tags": [
+        "Transformer",
+        "attention",
+        "Attention Is All You Need",
+        "réseaux neuronaux",
+        "NLP",
+        "traduction automatique",
+        "2017"
+      ],
+      "i18n": {
+        "en": {
+          "title": "The Transformer architecture",
+          "summary": "The 2017 paper “Attention Is All You Need” introduced a sequence-model architecture based on attention rather than recurrence or convolution."
+        },
+        "fr": {
+          "title": "L’architecture Transformer",
+          "summary": "L’article de 2017 « Attention Is All You Need » présente une architecture de traitement des séquences fondée sur l’attention plutôt que sur la récurrence ou les convolutions."
+        },
+        "ar": {
+          "title": "بنية ترانسفورمر",
+          "summary": "قدمت ورقة «الانتباه هو كل ما تحتاج إليه» عام 2017 بنية لمعالجة التسلسلات تعتمد على آليات الانتباه بدلاً من التكرار أو الالتفاف."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "Transformer",
+            "transformer model",
+            "Attention Is All You Need",
+            "self-attention"
+          ],
+          "fr": [
+            "Transformer",
+            "architecture à attention",
+            "Attention Is All You Need",
+            "auto-attention"
+          ],
+          "ar": [
+            "ترانسفورمر",
+            "بنية المحول",
+            "الانتباه الذاتي",
+            "الانتباه هو كل ما تحتاج إليه"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "attention mechanism",
+            "sequence modelling",
+            "neural networks",
+            "machine translation",
+            "language models"
+          ],
+          "fr": [
+            "mécanisme d’attention",
+            "modélisation de séquences",
+            "réseaux neuronaux",
+            "traduction automatique",
+            "modèles de langage"
+          ],
+          "ar": [
+            "آلية الانتباه",
+            "نمذجة التسلسلات",
+            "الشبكات العصبية",
+            "الترجمة الآلية",
+            "النماذج اللغوية"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [
+        {
+          "url": "https://research.google/pubs/attention-is-all-you-need/",
+          "kind": "primary_paper_record",
+          "verified_for": "architecture_and_publication_year"
+        }
+      ],
+      "epistemic_status": "historical",
+      "game_status": "not_defined"
+    },
+    {
+      "id": "H08",
+      "slug": "alphafold-protein-structure-prediction",
+      "year": 2020,
+      "type": "historique",
+      "title_fr": "AlphaFold 2 et la prédiction de structures protéiques",
+      "innovation_fr": "En 2020, AlphaFold 2 a obtenu des résultats majeurs lors de l’évaluation CASP14, faisant progresser fortement la prédiction informatique de la structure tridimensionnelle des protéines.",
+      "description_fr": "La structure tridimensionnelle d’une protéine est liée à sa fonction biologique. AlphaFold 2 a réalisé une avancée importante dans la prédiction de structures à partir de séquences, reconnue lors de CASP14 en 2020. Ces prédictions accélèrent la recherche et ne remplacent pas toutes les validations expérimentales ni l’expertise des biologistes.",
+      "impact_fr": "Accélération de la recherche en biologie structurale et ouverture de nouvelles possibilités pour étudier les protéines, leurs fonctions et leurs interactions.",
+      "jeu": null,
+      "relations": [
+        {
+          "type": "contribution_narrative",
+          "cible": "F03",
+          "description_fr": "Cette avancée historique en biologie computationnelle peut servir de contexte scientifique au scénario fictionnel de médecine régénérative, sans démontrer sa faisabilité."
+        }
+      ],
+      "tags": [
+        "AlphaFold",
+        "AlphaFold 2",
+        "protéines",
+        "structure protéique",
+        "biologie computationnelle",
+        "DeepMind",
+        "CASP14",
+        "2020"
+      ],
+      "i18n": {
+        "en": {
+          "title": "AlphaFold 2 and protein-structure prediction",
+          "summary": "In 2020, AlphaFold 2 achieved a major advance in computational protein-structure prediction at the CASP14 assessment."
+        },
+        "fr": {
+          "title": "AlphaFold 2 et la prédiction de structures protéiques",
+          "summary": "En 2020, AlphaFold 2 a réalisé une avancée majeure dans la prédiction informatique des structures protéiques lors de l’évaluation CASP14."
+        },
+        "ar": {
+          "title": "ألفافولد 2 والتنبؤ ببنية البروتينات",
+          "summary": "حقق ألفافولد 2 عام 2020 تقدماً كبيراً في التنبؤ الحاسوبي بالبنية ثلاثية الأبعاد للبروتينات خلال تقييم كاس14."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "AlphaFold",
+            "AlphaFold 2",
+            "protein folding AI",
+            "protein structure prediction"
+          ],
+          "fr": [
+            "AlphaFold",
+            "AlphaFold 2",
+            "prédiction du repliement des protéines",
+            "structure des protéines"
+          ],
+          "ar": [
+            "ألفافولد",
+            "ألفافولد 2",
+            "طي البروتين",
+            "التنبؤ ببنية البروتين"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "protein folding",
+            "structural biology",
+            "CASP14",
+            "DeepMind",
+            "computational biology"
+          ],
+          "fr": [
+            "repliement des protéines",
+            "biologie structurale",
+            "CASP14",
+            "DeepMind",
+            "biologie computationnelle"
+          ],
+          "ar": [
+            "طي البروتينات",
+            "علم الأحياء البنيوي",
+            "كاس14",
+            "ديب مايند",
+            "الأحياء الحاسوبية"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [
+        {
+          "url": "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/",
+          "kind": "primary_source",
+          "verified_for": "CASP14_2020_result"
+        },
+        {
+          "url": "https://deepmind.google/science/alphafold/",
+          "kind": "institutional_reference",
+          "verified_for": "AlphaFold_timeline_and_database"
+        }
+      ],
+      "epistemic_status": "historical",
+      "game_status": "not_defined"
+    },
+    {
+      "id": "H04",
+      "slug": "chatgpt-llm",
+      "year": 2022,
+      "type": "historique",
+      "title_fr": "ChatGPT et les grands modèles de langage",
+      "innovation_fr": "Une interface conversationnelle grand public reposant sur un grand modèle de langage capable de générer du texte, répondre à des questions et assister dans de nombreuses tâches.",
+      "description_fr": "ChatGPT a popularisé l’interaction avec les grands modèles de langage. Ces modèles apprennent des régularités dans de vastes corpus et produisent des réponses en contexte. Ils peuvent aider à écrire, programmer, synthétiser ou dialoguer, mais peuvent aussi produire des erreurs et nécessitent une évaluation critique.",
+      "impact_fr": "Diffusion rapide des assistants IA, transformation de certains usages professionnels et éducatifs, automatisation de tâches et débats sur l’emploi, la fiabilité, la gouvernance et les ressources énergétiques.",
+      "jeu": {
+        "titre_fr": "LLM : Optimisez l’architecture",
+        "genre_fr": "Puzzle d’optimisation d’ingénierie",
+        "objectif_fr": "Modifier une architecture de réseau neuronal simplifiée pour respecter un ensemble de contraintes.",
+        "contraintes_fr": [
+          "Nombre maximal de paramètres",
+          "Taille maximale du modèle",
+          "Mémoire utilisée",
+          "Budget de calcul",
+          "Score de performance minimal"
+        ],
+        "mecanique_fr": [
+          "Inspecter l’architecture initiale",
+          "Modifier des composants comme les couches, dimensions ou têtes d’attention",
+          "Lancer une évaluation simulée",
+          "Vérifier les contraintes",
+          "Optimiser la conception"
+        ],
+        "note_fr": "Modèle pédagogique simplifié : le jeu ne prétend pas entraîner un véritable LLM."
+      },
+      "relations": [
+        {
+          "type": "cause_narrative",
+          "cible": "F01",
+          "description_fr": "Dans la fiction du projet, l’essor de l’IA et la hausse de ses besoins énergétiques et thermiques contribuent à une crise climatique qui pousse à concevoir des centres de données sous-marins."
+        },
+        {
+          "type": "cause_narrative",
+          "cible": "F02",
+          "description_fr": "Dans la fiction du projet, l’automatisation par l’IA réduit le besoin de travail humain traditionnel et provoque une crise sociale qui conduit à imaginer une organisation plus solidaire."
+        },
+        {
+          "type": "prerequis_narratif",
+          "cible": "F03",
+          "description_fr": "L’IA aide, dans le récit, à analyser les données biologiques et à soutenir la recherche sur la régénération, en combinaison avec CRISPR."
+        }
+      ],
+      "tags": [
+        "ChatGPT",
+        "LLM",
+        "IA générative",
+        "automatisation",
+        "apprentissage automatique",
+        "2022"
+      ],
+      "i18n": {
+        "en": {
+          "title": "ChatGPT and large language models",
+          "summary": "A conversational AI interface powered by a large language model, popularizing natural-language interaction with generative AI."
+        },
+        "fr": {
+          "title": "ChatGPT et les grands modèles de langage",
+          "summary": "Une interface conversationnelle grand public reposant sur un grand modèle de langage capable de générer du texte, répondre à des questions et assister dans de nombreuses tâches."
+        },
+        "ar": {
+          "title": "تشات جي بي تي والنماذج اللغوية الكبيرة",
+          "summary": "واجهة محادثة للذكاء الاصطناعي تعتمد على نموذج لغوي كبير، وساهمت في انتشار التفاعل باللغة الطبيعية مع الذكاء الاصطناعي التوليدي."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "ChatGPT",
+            "LLMs",
+            "large language model",
+            "generative AI chatbot",
+            "conversational generative AI"
+          ],
+          "fr": [
+            "grands modèles de langage",
+            "modèles de langage",
+            "IA générative conversationnelle",
+            "assistant conversationnel"
+          ],
+          "ar": [
+            "تشات جي بي تي",
+            "النماذج اللغوية الضخمة",
+            "الذكاء الاصطناعي التوليدي",
+            "المساعدات الحوارية"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "generative AI",
+            "language model",
+            "RLHF",
+            "chatbot",
+            "text generation"
+          ],
+          "fr": [
+            "IA générative",
+            "modèle de langage",
+            "apprentissage par renforcement à partir du feedback humain",
+            "agent conversationnel",
+            "génération de texte"
+          ],
+          "ar": [
+            "الذكاء الاصطناعي التوليدي",
+            "نموذج لغوي",
+            "التعلم من التغذية الراجعة البشرية",
+            "روبوت محادثة",
+            "توليد النصوص"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/chatgpt/",
+          "kind": "reference",
+          "verified_for": "historical_claims"
+        }
+      ],
+      "epistemic_status": "historical",
+      "game_status": "defined"
+    },
+    {
+      "id": "F01",
+      "slug": "centres-donnees-sous-marins",
+      "year": 2032,
+      "type": "fiction_future",
+      "title_fr": "Les centres de données sous-marins",
+      "innovation_fr": "Dans le scénario futur du projet, des centres de données immergés utilisent l’environnement marin pour contribuer au refroidissement et limiter certaines contraintes énergétiques et d’espace.",
+      "description_fr": "Cette innovation est une projection fictionnelle du projet, pas une prédiction certaine. Les centres de données sous-marins pourraient exploiter le refroidissement naturel de l’eau et être conçus pour fonctionner dans des environnements isolés. Ils devraient toutefois résoudre des problèmes de maintenance, corrosion, impact écologique, connectivité et fiabilité.",
+      "impact_fr": "Dans l’histoire imaginée, cette solution réduit l’empreinte des infrastructures d’IA et aide la société à répondre à une crise climatique et énergétique.",
+      "jeu": {
+        "titre_fr": "Mission : Data center abyssal",
+        "genre_fr": "Mini-jeu de gestion et d’optimisation",
+        "objectif_fr": "Construire et stabiliser un centre de données sous-marin tout en respectant des limites écologiques et techniques.",
+        "mecanique_fr": [
+          "Placer les modules de calcul et de refroidissement",
+          "Gérer l’énergie et la connexion réseau",
+          "Contrôler la température et la pression",
+          "Éviter les fuites et les dommages à l’écosystème",
+          "Équilibrer performance, fiabilité et impact environnemental"
+        ],
+        "score_fr": [
+          "Efficacité énergétique",
+          "Disponibilité",
+          "Sécurité",
+          "Impact écologique"
+        ],
+        "note_fr": "Présenter cette technologie comme une hypothèse du futur du récit, pas comme une solution climatique garantie."
+      },
+      "relations": [
+        {
+          "type": "consequence_narrative",
+          "cible": "F04",
+          "description_fr": "Dans le récit, une infrastructure numérique plus maîtrisée participe à la construction d’une ville durable en 2046."
+        }
+      ],
+      "tags": [
+        "futur",
+        "centres de données",
+        "sous-marin",
+        "refroidissement",
+        "énergie",
+        "climat",
+        "2032"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Underwater data centers",
+          "summary": "A fictional 2032 scenario in which submerged data centers use the marine environment as part of their cooling and infrastructure design."
+        },
+        "fr": {
+          "title": "Les centres de données sous-marins",
+          "summary": "Dans le scénario futur du projet, des centres de données immergés utilisent l’environnement marin pour contribuer au refroidissement et limiter certaines contraintes énergétiques et d’espace."
+        },
+        "ar": {
+          "title": "مراكز البيانات تحت الماء",
+          "summary": "سيناريو تخيلي لعام 2032 يتصور مراكز بيانات مغمورة تستخدم البيئة البحرية ضمن تصميم التبريد والبنية التحتية."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "subsea data centers",
+            "undersea data centres",
+            "ocean data center"
+          ],
+          "fr": [
+            "centres de données immergés",
+            "data centers sous-marins",
+            "centres de données en mer"
+          ],
+          "ar": [
+            "مراكز البيانات البحرية",
+            "مراكز الحوسبة تحت البحر"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "fictional future",
+            "cooling",
+            "ocean",
+            "energy",
+            "ecological impact"
+          ],
+          "fr": [
+            "futur fictionnel",
+            "refroidissement",
+            "océan",
+            "énergie",
+            "impact écologique"
+          ],
+          "ar": [
+            "مستقبل خيالي",
+            "التبريد",
+            "المحيط",
+            "الطاقة",
+            "الأثر البيئي"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [],
+      "epistemic_status": "fictional_scenario",
+      "game_status": "defined"
+    },
+    {
+      "id": "F02",
+      "slug": "societe-post-travail-solidaire",
+      "year": 2035,
+      "type": "fiction_future",
+      "title_fr": "La société solidaire après l’automatisation",
+      "innovation_fr": "Une organisation sociale imaginée où les gains de productivité de l’IA et de l’automatisation sont redistribués afin de garantir les besoins essentiels et donner aux humains davantage de liberté pour choisir leurs activités.",
+      "description_fr": "Dans le scénario du projet, l’automatisation réduit fortement le nombre d’emplois traditionnels. La société répond à cette transformation par un modèle solidaire : partage des richesses et des ressources, accès aux services essentiels, participation citoyenne et valorisation des activités humaines qui ne se limitent pas à l’emploi rémunéré.",
+      "impact_fr": "La proposition fictive vise à réduire l’inégalité, prévenir l’exclusion et permettre aux personnes de consacrer davantage de temps aux soins, à la création, à l’apprentissage et à la vie collective. Elle représente un choix politique et social, pas une conséquence automatique de la technologie.",
+      "jeu": {
+        "titre_fr": "2046 : Répartir la prospérité",
+        "genre_fr": "Mini-jeu de simulation sociale",
+        "objectif_fr": "Organiser une société automatisée pour que chacun ait accès aux ressources essentielles et que la communauté reste stable et épanouie.",
+        "mecanique_fr": [
+          "Répartir un budget commun entre logement, alimentation, santé, éducation et culture",
+          "Choisir un mécanisme de redistribution",
+          "Répondre aux besoins de différents groupes de citoyens",
+          "Maintenir l’équité, la liberté, la durabilité et la satisfaction collective"
+        ],
+        "score_fr": [
+          "Équité",
+          "Bien-être collectif",
+          "Liberté individuelle",
+          "Durabilité économique"
+        ],
+        "note_fr": "Le jeu doit présenter le modèle comme une solution sociale choisie dans le récit, et non comme l’unique réponse possible à l’automatisation."
+      },
+      "relations": [
+        {
+          "type": "consequence_narrative",
+          "cible": "F04",
+          "description_fr": "Dans le récit, une organisation sociale plus équitable permet à la ville de 2046 de partager les bénéfices des technologies."
+        }
+      ],
+      "tags": [
+        "futur",
+        "automatisation",
+        "emploi",
+        "redistribution",
+        "solidarité",
+        "société",
+        "2035"
+      ],
+      "i18n": {
+        "en": {
+          "title": "A solidarity-based post-automation society",
+          "summary": "A fictional 2035 social model that imagines sharing productivity gains from automation and securing essential services."
+        },
+        "fr": {
+          "title": "La société solidaire après l’automatisation",
+          "summary": "Une organisation sociale imaginée où les gains de productivité de l’IA et de l’automatisation sont redistribués afin de garantir les besoins essentiels et donner aux humains davantage de liberté pour choisir leurs activités."
+        },
+        "ar": {
+          "title": "مجتمع تضامني بعد الأتمتة",
+          "summary": "نموذج اجتماعي تخيلي لعام 2035 يتصور تقاسم مكاسب الإنتاجية الناتجة عن الأتمتة وضمان الخدمات الأساسية."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "post-work society",
+            "post-labour society",
+            "automation and redistribution",
+            "solidarity economy"
+          ],
+          "fr": [
+            "société post-travail",
+            "société après l'automatisation",
+            "redistribution des gains de productivité",
+            "économie solidaire"
+          ],
+          "ar": [
+            "مجتمع ما بعد العمل",
+            "مجتمع ما بعد الأتمتة",
+            "إعادة توزيع الثروة",
+            "الاقتصاد التضامني"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "fictional future",
+            "automation",
+            "employment",
+            "redistribution",
+            "social policy"
+          ],
+          "fr": [
+            "futur fictionnel",
+            "automatisation",
+            "emploi",
+            "redistribution",
+            "politique sociale"
+          ],
+          "ar": [
+            "مستقبل خيالي",
+            "الأتمتة",
+            "العمل",
+            "إعادة التوزيع",
+            "السياسة الاجتماعية"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [],
+      "epistemic_status": "fictional_scenario",
+      "game_status": "defined"
+    },
+    {
+      "id": "F03",
+      "slug": "regeneration-humaine-inspiree-axolotl",
+      "year": 2040,
+      "type": "fiction_future",
+      "title_fr": "La médecine régénérative inspirée de l’axolotl",
+      "innovation_fr": "Dans la fiction du projet, l’étude des mécanismes de régénération de l’axolotl et les progrès de la biologie génétique permettent d’imaginer des thérapies capables de régénérer certains tissus ou organes humains.",
+      "description_fr": "L’axolotl possède des capacités remarquables de régénération de certaines structures. Le scénario imagine qu’une compréhension approfondie des mécanismes biologiques, associée à des outils d’édition génomique, ouvre la voie à une médecine régénérative avancée. La copie directe de gènes d’une espèce à l’humain ne garantit pas à elle seule une régénération sûre : la compatibilité, la régulation, les risques et les mécanismes complexes devraient être résolus.",
+      "impact_fr": "Dans le futur imaginé, cette avancée améliore les soins, réduit les séquelles de blessures et permet de réparer certains tissus ou organes. C’est une projection spéculative et non un résultat médical acquis.",
+      "jeu": {
+        "titre_fr": "Régénération : Reconstruire le tissu",
+        "genre_fr": "Puzzle biologique et gestion de ressources",
+        "objectif_fr": "Aider un tissu fictif à se réparer en équilibrant croissance, différenciation et sécurité biologique.",
+        "mecanique_fr": [
+          "Analyser un modèle simplifié de cellules et de signaux génétiques",
+          "Choisir des interventions parmi des options pédagogiques",
+          "Guider la reconstruction du tissu étape par étape",
+          "Surveiller les risques de croissance incontrôlée et de mauvais fonctionnement",
+          "Atteindre une réparation stable"
+        ],
+        "score_fr": [
+          "Qualité de réparation",
+          "Fonction retrouvée",
+          "Stabilité biologique",
+          "Absence de complications dans le modèle"
+        ],
+        "note_fr": "Simulation narrative et pédagogique uniquement ; ne pas représenter de protocole réel de modification génétique ou de traitement médical."
+      },
+      "relations": [
+        {
+          "type": "prerequis_narratif",
+          "cible": "F04",
+          "description_fr": "Dans le récit, la médecine régénérative contribue au système de santé avancé de la ville de 2046."
+        }
+      ],
+      "tags": [
+        "futur",
+        "axolotl",
+        "régénération",
+        "médecine",
+        "CRISPR",
+        "génétique",
+        "santé",
+        "2040"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Axolotl-inspired regenerative medicine",
+          "summary": "A fictional 2040 scenario imagining advanced tissue repair inspired by axolotl regeneration research and future biotechnology."
+        },
+        "fr": {
+          "title": "La médecine régénérative inspirée de l’axolotl",
+          "summary": "Dans la fiction du projet, l’étude des mécanismes de régénération de l’axolotl et les progrès de la biologie génétique permettent d’imaginer des thérapies capables de régénérer certains tissus ou organes humains."
+        },
+        "ar": {
+          "title": "طب تجديدي مستوحى من الإكسولوتل",
+          "summary": "سيناريو تخيلي لعام 2040 يتصور إصلاح الأنسجة بطرق متقدمة مستوحاة من أبحاث تجدد أعضاء الإكسولوتل والتقنيات الحيوية المستقبلية."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "axolotl regeneration",
+            "human regeneration",
+            "regenerative medicine future",
+            "tissue regeneration"
+          ],
+          "fr": [
+            "régénération de l'axolotl",
+            "régénération humaine",
+            "médecine régénérative du futur",
+            "réparation des tissus"
+          ],
+          "ar": [
+            "تجدد الإكسولوتل",
+            "تجديد الأنسجة",
+            "الطب التجديدي",
+            "تجدد الأعضاء"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "fictional future",
+            "axolotl",
+            "regeneration",
+            "genetics",
+            "tissue repair"
+          ],
+          "fr": [
+            "futur fictionnel",
+            "axolotl",
+            "régénération",
+            "génétique",
+            "réparation tissulaire"
+          ],
+          "ar": [
+            "مستقبل خيالي",
+            "الإكسولوتل",
+            "التجدد",
+            "علم الوراثة",
+            "إصلاح الأنسجة"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [
+        {
+          "url": "https://www.nature.com/subjects/regenerative-medicine",
+          "kind": "reference",
+          "verified_for": "historical_claims"
+        }
+      ],
+      "epistemic_status": "fictional_scenario",
+      "game_status": "defined"
+    },
+    {
+      "id": "F04",
+      "slug": "ville-ideale-2046",
+      "year": 2046,
+      "type": "fiction_future",
+      "title_fr": "La ville idéale de 2046",
+      "innovation_fr": "Une ville futuriste intégrant IA, infrastructures numériques plus durables, organisation sociale solidaire et médecine régénérative avancée.",
+      "description_fr": "Dernier nœud du récit : les innovations précédentes sont mises au service d’une ville où l’énergie et les infrastructures sont mieux maîtrisées, les bénéfices de l’automatisation sont partagés, les habitants disposent de services de santé avancés et la technologie soutient la qualité de vie. Cette ville idéale est une vision narrative, pas une prévision garantie.",
+      "impact_fr": "Elle symbolise la possibilité de choisir collectivement comment utiliser les innovations pour améliorer la vie humaine, tout en rappelant que les résultats dépendent de décisions sociales, politiques, environnementales et scientifiques.",
+      "jeu": {
+        "titre_fr": "2046 : Construisez la ville de demain",
+        "genre_fr": "Mini-jeu final de construction et de gestion",
+        "objectif_fr": "Assembler une ville fonctionnelle en reliant les innovations précédentes et en maintenant un équilibre entre bien-être, écologie, santé et justice sociale.",
+        "mecanique_fr": [
+          "Débloquer et placer les infrastructures obtenues dans les nœuds précédents",
+          "Gérer énergie, logement, mobilité, santé et services publics",
+          "Distribuer équitablement les ressources",
+          "Répondre à des événements et aux besoins des habitants",
+          "Atteindre un équilibre durable"
+        ],
+        "score_fr": [
+          "Bien-être",
+          "Équité",
+          "Santé",
+          "Impact écologique",
+          "Résilience"
+        ],
+        "note_fr": "Le nœud final peut se débloquer lorsque les mini-jeux précédents sont marqués comme terminés, selon la progression souhaitée par l’équipe."
+      },
+      "relations": [
+        {
+          "type": "synthese",
+          "cible": "H01",
+          "description_fr": "Réutilise l’infrastructure cloud comme base de services numériques."
+        },
+        {
+          "type": "synthese",
+          "cible": "H02",
+          "description_fr": "Réutilise les connaissances en génétique et en édition génomique dans le scénario médical."
+        },
+        {
+          "type": "synthese",
+          "cible": "H04",
+          "description_fr": "Réutilise l’IA pour la gestion, l’optimisation et les services de la ville."
+        },
+        {
+          "type": "synthese",
+          "cible": "F01",
+          "description_fr": "Intègre les infrastructures numériques sous-marines imaginées."
+        },
+        {
+          "type": "synthese",
+          "cible": "F02",
+          "description_fr": "Intègre le modèle de partage social imaginé."
+        },
+        {
+          "type": "synthese",
+          "cible": "F03",
+          "description_fr": "Intègre les soins régénératifs imaginés."
+        }
+      ],
+      "tags": [
+        "futur",
+        "ville",
+        "2046",
+        "durabilité",
+        "santé",
+        "solidarité",
+        "IA",
+        "climat"
+      ],
+      "i18n": {
+        "en": {
+          "title": "The ideal city of 2046",
+          "summary": "A fictional synthesis of the project's future scenarios, combining digital infrastructure, social solidarity, health and sustainability."
+        },
+        "fr": {
+          "title": "La ville idéale de 2046",
+          "summary": "Une ville futuriste intégrant IA, infrastructures numériques plus durables, organisation sociale solidaire et médecine régénérative avancée."
+        },
+        "ar": {
+          "title": "المدينة المثالية لعام 2046",
+          "summary": "تصور تخيلي يجمع سيناريوهات المشروع المستقبلية، ويربط البنية الرقمية بالتضامن الاجتماعي والصحة والاستدامة."
+        },
+        "mey": {
+          "status": "needs_native_review",
+          "title": null,
+          "summary": null
+        }
+      },
+      "search_metadata": {
+        "aliases": {
+          "en": [
+            "future city",
+            "ideal city",
+            "sustainable city 2046",
+            "city of tomorrow"
+          ],
+          "fr": [
+            "ville du futur",
+            "ville idéale",
+            "ville durable de 2046",
+            "ville de demain"
+          ],
+          "ar": [
+            "مدينة المستقبل",
+            "المدينة المثالية",
+            "المدينة المستدامة",
+            "مدينة الغد"
+          ],
+          "mey": []
+        },
+        "keywords": {
+          "en": [
+            "fictional future",
+            "sustainability",
+            "AI",
+            "health",
+            "equity",
+            "urban planning"
+          ],
+          "fr": [
+            "futur fictionnel",
+            "durabilité",
+            "IA",
+            "santé",
+            "équité",
+            "urbanisme"
+          ],
+          "ar": [
+            "مستقبل خيالي",
+            "الاستدامة",
+            "الذكاء الاصطناعي",
+            "الصحة",
+            "الإنصاف",
+            "التخطيط الحضري"
+          ],
+          "mey": []
+        },
+        "mey_review_status": "needs_native_speaker_review"
+      },
+      "sources": [],
+      "epistemic_status": "fictional_scenario",
+      "game_status": "defined"
+    }
+  ],
+  "knowledge_policy": {
+    "historical_type": "historique",
+    "fiction_type": "fiction_future",
+    "rules": [
+      "Ne jamais transformer un nœud fiction_future en fait établi.",
+      "Distinguer une date repère narrative d'une date d'invention ou de publication.",
+      "Ne pas inventer d'auteur, de date, de chiffre, de relation ou de source.",
+      "Quand les sources disponibles ne suffisent pas, signaler l'incertitude.",
+      "Conserver les identifiants existants et ne pas réutiliser un identifiant supprimé.",
+      "Les champs search_metadata servent à la recherche ; ils ne sont pas des affirmations factuelles."
+    ]
+  }
+}
