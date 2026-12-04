@@ -116,10 +116,6 @@ When the museum site exists, stop using `simulator.html`. Embed the built EVOLVE
 - Whether a new `sessionId` may lower the unlocked generation. The receiver allows it.
 - The snapshot id character set and the maximum of 20 ids.
 - Whether `completedGames` and `currentGeneration` should stay optional checks or become required.
-- Hosting for the optional offline AI pack. The deployment must serve these files as-is, with HTTP 200 and their real bytes, and must not answer them with the `index.html` fallback page. EVOLVE checks the exact size of each file and rejects anything else:
-  - `/models/Xenova/multilingual-e5-small/config.json`, `tokenizer.json`, `tokenizer_config.json`, `onnx/model_quantized.onnx`
-  - `/onnx/ort-wasm-simd-threaded.asyncify.wasm` (should be served as `application/wasm`)
-
-  The total is about 162 MB. Only visitors who press "Download AI pack" fetch these files.
+- Hosting for the optional offline AI pack. Deploy the whole `dist/` folder as-is. The large files are already split into 20 MiB pieces (`model_quantized.onnx.part0`…`part5`, `ort-wasm-simd-threaded.asyncify.wasm.part0`…`part1`), so no file exceeds 20 MiB and free hosts with a per-file cap work, for example Cloudflare Pages (25 MiB per file). The host must serve these files with HTTP 200 and their real bytes, never the `index.html` fallback page. EVOLVE checks the exact total size and rejects anything else. The total is about 162 MB, and only visitors who press "Download AI pack" fetch it.
 - Whether EVOLVE and the museum share a site. If EVOLVE runs on a different site from the museum page, browsers partition iframe storage by the top-level site. The conversation, the quiz scores, the offline cache and the AI pack are then stored per museum site. Some browsers may also block that storage. EVOLVE keeps working without storage (in memory, keyword retrieval only), but offline use inside the iframe then needs testing on the real deployment.
 - Possible lead for the game ids, not confirmed: the museum knowledge file `innovations_rag_fr_improved_v1.1.json` describes a game ("jeu") for H01, H02, H03, H04 and F01–F04. Nothing in EVOLVE uses these ids until the museum team confirms the mapping.

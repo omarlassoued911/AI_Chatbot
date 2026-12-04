@@ -2,7 +2,14 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { getAiPackStatus, installAiPack, removeAiPack } from "./aiPack.ts";
-import { AI_PACK_CACHE, AI_PACK_FILES, AI_PACK_MARKER, AI_PACK_TOTAL_BYTES } from "./aiPackManifest.ts";
+import {
+  AI_PACK_CACHE,
+  AI_PACK_FILES,
+  AI_PACK_MARKER,
+  AI_PACK_PART_BYTES,
+  AI_PACK_TOTAL_BYTES,
+  aiPackPartUrls,
+} from "./aiPackManifest.ts";
 
 const root = resolve(import.meta.dirname, "../..");
 
@@ -47,8 +54,10 @@ function fakeFetch(override: (path: string) => Response | null = () => null) {
     if (init?.signal?.aborted) throw new DOMException("aborted", "AbortError");
     const replaced = override(path);
     if (replaced) return replaced;
-    const file = AI_PACK_FILES.find((item) => item.path === path);
+    const file = AI_PACK_FILES.find((item) => aiPackPartUrls(item).includes(path));
     if (!file) return new Response("missing", { status: 404 });
+    const part = aiPackPartUrls(file).indexOf(path);
+    const size = file.split ? Math.min(AI_PACK_PART_BYTES, file.bytes - part * AI_PACK_PART_BYTES) : file.bytes;
     const chunk = 1 << 20;
     let sent = 0;
     const body = new ReadableStream<Uint8Array>({
@@ -57,13 +66,13 @@ function fakeFetch(override: (path: string) => Response | null = () => null) {
           controller.error(new DOMException("aborted", "AbortError"));
           return;
         }
-        const size = Math.min(chunk, file.bytes - sent);
-        if (size <= 0) {
+        const next = Math.min(chunk, size - sent);
+        if (next <= 0) {
           controller.close();
           return;
         }
-        sent += size;
-        controller.enqueue(new Uint8Array(size));
+        sent += next;
+        controller.enqueue(new Uint8Array(next));
       },
     });
     return new Response(body, { status: 200 });
@@ -74,7 +83,13 @@ function fakeFetch(override: (path: string) => Response | null = () => null) {
 const plenty = async () => 10 * AI_PACK_TOTAL_BYTES;
 
 describe("offline AI pack", () => {
-  it("lists the exact vendored files and sizes", () => {
+  it("lists the exact vendored files and splits the large ones into host-friendly pieces", () => {
+    const onnx = AI_PACK_FILES.find((file) => file.path.endsWith(".onnx"))!;
+    expect(aiPackPartUrls(onnx)).toHaveLength(6);
+    for (const file of AI_PACK_FILES) {
+      const largestPiece = file.split ? AI_PACK_PART_BYTES : file.bytes;
+      expect(largestPiece).toBeLessThan(25 * 1024 * 1024);
+    }
     expect(AI_PACK_TOTAL_BYTES).toBe(658 + 443 + 17_082_730 + 118_308_185 + 26_861_777);
     expect(AI_PACK_FILES.map((file) => file.path)).toContain("/models/Xenova/multilingual-e5-small/tokenizer.json");
   });
@@ -92,7 +107,8 @@ describe("offline AI pack", () => {
       onProgress: (loaded) => progress.push(loaded),
     });
     expect(result).toEqual({ ok: true });
-    expect(requested).toEqual(AI_PACK_FILES.map((file) => file.path));
+    expect(requested).toEqual(AI_PACK_FILES.flatMap(aiPackPartUrls));
+    expect(requested).toContain("/models/Xenova/multilingual-e5-small/onnx/model_quantized.onnx.part5");
     expect([...(stores.get(AI_PACK_CACHE)?.keys() ?? [])].at(-1)).toBe(AI_PACK_MARKER);
     expect(progress.at(-1)).toBe(AI_PACK_TOTAL_BYTES);
     expect(progress.length).toBeLessThan(260);
@@ -110,6 +126,10 @@ describe("offline AI pack", () => {
     ]) {
       const { storage, stores } = fakeCaches();
       const { fetcher } = fakeFetch((path) => (path.endsWith("tokenizer.json") ? bad() : null));
+      const { fetcher: badPiece } = fakeFetch((path) => (path.endsWith(".onnx.part3") ? bad() : null));
+      const pieceResult = await installAiPack({ caches: storage, fetch: badPiece, online: true, freeBytes: plenty });
+      expect(pieceResult.ok).toBe(false);
+      expect(stores.has(AI_PACK_CACHE)).toBe(false);
       const result = await installAiPack({ caches: storage, fetch: fetcher, online: true, freeBytes: plenty });
       expect(result.ok).toBe(false);
       expect(stores.has(AI_PACK_CACHE)).toBe(false);

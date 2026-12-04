@@ -10,10 +10,20 @@ export const AI_PACK_CACHE = "evolve-ai-pack-v1";
 /** Written last, after every file is stored and verified. No marker means "not installed". */
 export const AI_PACK_MARKER = "/__evolve/ai-pack-complete";
 
+/**
+ * Large files are published as 20 MiB pieces (`<path>.part0`, `.part1`, …) so EVOLVE fits free
+ * static hosts with a per-file cap (Cloudflare Pages: 25 MiB). The installer joins the pieces back
+ * into one cached file under the original path, so the model runtime never sees the split.
+ * The build writes the pieces (vite.config.ts); the dev server slices them on the fly.
+ */
+export const AI_PACK_PART_BYTES = 20 * 1024 * 1024;
+
 export interface AiPackFile {
   path: string;
   bytes: number;
   contentType: string;
+  /** Published in AI_PACK_PART_BYTES pieces instead of one file. */
+  split?: boolean;
 }
 
 export const AI_PACK_FILES: readonly AiPackFile[] = [
@@ -24,9 +34,17 @@ export const AI_PACK_FILES: readonly AiPackFile[] = [
     path: "/models/Xenova/multilingual-e5-small/onnx/model_quantized.onnx",
     bytes: 118_308_185,
     contentType: "application/octet-stream",
+    split: true,
   },
-  { path: "/onnx/ort-wasm-simd-threaded.asyncify.wasm", bytes: 26_861_777, contentType: "application/wasm" },
+  { path: "/onnx/ort-wasm-simd-threaded.asyncify.wasm", bytes: 26_861_777, contentType: "application/wasm", split: true },
 ];
+
+/** The URLs to download for one pack file, in order. */
+export function aiPackPartUrls(file: AiPackFile): string[] {
+  if (!file.split) return [file.path];
+  const count = Math.ceil(file.bytes / AI_PACK_PART_BYTES);
+  return Array.from({ length: count }, (_, index) => `${file.path}.part${index}`);
+}
 
 export const AI_PACK_TOTAL_BYTES = AI_PACK_FILES.reduce((sum, file) => sum + file.bytes, 0);
 

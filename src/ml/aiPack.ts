@@ -1,4 +1,4 @@
-import { AI_PACK_CACHE, AI_PACK_FILES, AI_PACK_MARKER, AI_PACK_TOTAL_BYTES } from "./aiPackManifest.ts";
+import { AI_PACK_CACHE, AI_PACK_FILES, AI_PACK_MARKER, AI_PACK_TOTAL_BYTES, aiPackPartUrls } from "./aiPackManifest.ts";
 
 export type AiPackStatus = "unsupported" | "missing" | "installed";
 export type AiPackError = "unsupported" | "offline" | "storage" | "network" | "integrity" | "aborted";
@@ -110,8 +110,35 @@ export async function installAiPack(
     const cache = await storage.open(AI_PACK_CACHE);
     report(true);
     for (const file of AI_PACK_FILES) {
-      const response = await request(file.path, { signal: options.signal, cache: "no-cache" });
-      if (!response.ok || !response.body) throw new PackError("network");
+      const urls = aiPackPartUrls(file);
+      let failure: AiPackError | null = null;
+      const open = async (url: string) => {
+        const response = await request(url, { signal: options.signal, cache: "no-cache" });
+        if (!response.ok || !response.body) {
+          failure = "network";
+          throw new PackError("network");
+        }
+        return response.body.getReader();
+      };
+      // Pieces are fetched one after another and streamed into a single cache entry.
+      let reader: ReadableStreamDefaultReader<Uint8Array> | null = await open(urls[0] ?? file.path);
+      let next = 1;
+      const joined = new ReadableStream<Uint8Array>({
+        async pull(controller) {
+          while (reader) {
+            const { done, value } = await reader.read();
+            if (!done) {
+              controller.enqueue(value);
+              return;
+            }
+            reader = next < urls.length ? await open(urls[next++] ?? "") : null;
+          }
+          controller.close();
+        },
+        cancel(reason) {
+          return reader?.cancel(reason);
+        },
+      });
       let received = 0;
       const counter = new TransformStream<Uint8Array, Uint8Array>({
         transform(chunk, controller) {
@@ -123,10 +150,12 @@ export async function installAiPack(
       });
       await cache.put(
         file.path,
-        new Response(response.body.pipeThrough(counter), {
+        new Response(joined.pipeThrough(counter), {
           headers: { "content-type": file.contentType, "x-evolve-bytes": String(file.bytes) },
         }),
-      );
+      ).catch((error: unknown) => {
+        throw failure ? new PackError(failure) : error;
+      });
       // A hosting fallback page or a cut connection arrives with the wrong length.
       if (received !== file.bytes) throw new PackError("integrity");
     }

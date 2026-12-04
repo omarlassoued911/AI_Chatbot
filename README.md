@@ -76,6 +76,19 @@ For an offline demonstration, use the production build: `npm run build` then `np
 - **Core app (precached, about 1.3 MB):** the app shell, all five engines, the knowledge base, quizzes, translations and `passages.json`. After one visit EVOLVE works offline with keyword retrieval.
 - **Offline AI pack (optional, about 162 MB):** the ONNX model, tokenizer and WASM runtime. It is downloaded only when the visitor presses the button. Each file's exact size is verified, and a completion marker is written last. A failed or cancelled download deletes everything, so a partial pack is never used. The files are stored in Cache Storage (`evolve-ai-pack-v1`). The worker reads the model only from that cache, so chatting never triggers a hidden download. Once installed, neural matching works offline. "Remove AI pack" frees the space.
 - If the pack is missing, unsupported, or the model fails to start, Generations 3–5 fall back to keyword retrieval and the sidebar says so.
+- The build publishes the two large pack files (the model and the WASM runtime) as 20 MiB pieces. The installer joins them back together, so every file in `dist/` fits free hosts with a per-file cap. `npm run dev` serves the same pieces from `public/`.
+
+## Putting EVOLVE online
+
+`dist/` is a plain static site (25 files, none above 20 MiB) and needs HTTPS for offline mode and the AI pack. With Cloudflare Pages (free):
+
+```bash
+npm run build                                           # no museum origin yet: museum messages stay off
+npx wrangler login                                      # opens the browser once
+npx wrangler pages deploy dist --project-name evolve    # prints the https:// address
+```
+
+Until the museum origin is known, the online copy stays on Generation 1 (fail closed). After the museum team confirms their origin, rebuild with `VITE_MUSEUM_ORIGIN` set and deploy again.
 
 ## Changing the knowledge base
 
