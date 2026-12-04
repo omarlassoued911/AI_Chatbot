@@ -37,6 +37,8 @@ interface ChatPanelProps {
   locale: Locale;
   conversation: Conversation;
   evolving?: boolean;
+  expanded: boolean;
+  onToggleExpanded: () => void;
 }
 
 export function ChatPanel({
@@ -46,6 +48,8 @@ export function ChatPanel({
   locale,
   conversation,
   evolving = false,
+  expanded,
+  onToggleExpanded,
 }: ChatPanelProps) {
   const {
     messages,
@@ -62,6 +66,7 @@ export function ChatPanel({
     storageAvailable,
   } = conversation;
   const listRef = useRef<HTMLOListElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const overLimit = draft.trim().length > MAX_MESSAGE_LENGTH;
   const earlierQuestion = revisitQuestion(messages, generation);
   const workspace = generation === 4 || generation === 5;
@@ -76,20 +81,31 @@ export function ChatPanel({
     list.scrollTop = list.scrollHeight;
   }, [messages, sending]);
 
+  useEffect(() => {
+    if (!expanded) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sectionRef.current?.scrollIntoView({
+      block: "start",
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [expanded]);
+
   return (
     <section
+      ref={sectionRef}
       id="conversation"
       aria-busy={sending}
       aria-labelledby="conversation-heading"
       data-generation={generation}
       data-evolving={evolving ? "true" : "false"}
-      className="flex h-[min(44rem,70vh)] min-h-[22rem] min-w-0 flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm"
+      data-expanded={expanded ? "true" : "false"}
+      className="flex min-h-[22rem] min-w-0 scroll-mt-4 flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm"
     >
       <div
         className={
           workspace
-            ? "flex flex-col gap-3 border-b border-white/15 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5"
-            : "flex flex-col gap-3 border-b border-navy/10 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5"
+            ? "flex flex-col gap-3 border-b border-white/15 px-4 py-4 @min-[40rem]:flex-row @min-[40rem]:items-start @min-[40rem]:justify-between @min-[40rem]:px-5"
+            : "flex flex-col gap-3 border-b border-navy/10 px-4 py-4 @min-[40rem]:flex-row @min-[40rem]:items-start @min-[40rem]:justify-between @min-[40rem]:px-5"
         }
       >
         <div>
@@ -124,6 +140,19 @@ export function ChatPanel({
           </div>
         ) : (
           <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls="conversation"
+              className={
+                workspace
+                  ? "inline-flex min-h-11 items-center justify-center rounded-xl border border-white/30 px-3 text-sm font-semibold text-white outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
+                  : "inline-flex min-h-11 items-center justify-center rounded-xl border border-navy/20 px-3 text-sm font-semibold outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
+              }
+              onClick={onToggleExpanded}
+            >
+              {expanded ? t(locale, "collapseConversation") : t(locale, "expandConversation")}
+            </button>
             {earlierQuestion ? (
               <button
                 type="button"
@@ -159,7 +188,7 @@ export function ChatPanel({
       <ol
         ref={listRef}
         aria-label={t(locale, "messagesLabel")}
-        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5 sm:px-5"
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5 @min-[40rem]:px-5"
       >
         {messages.length === 0 ? (
           <li className="max-w-xl rounded-2xl border border-navy/10 bg-cloud px-4 py-3 text-base leading-7 text-navy">
@@ -251,7 +280,7 @@ export function ChatPanel({
       </ol>
 
       <form
-        className="border-t border-navy/10 px-4 py-4 sm:px-5"
+        className="border-t border-navy/10 px-4 py-4 @min-[40rem]:px-5"
         onSubmit={(event) => {
           event.preventDefault();
           void send();
@@ -286,7 +315,7 @@ export function ChatPanel({
             }
           }}
         />
-        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-3 flex flex-col gap-3 @min-[26rem]:flex-row @min-[26rem]:items-center @min-[26rem]:justify-between">
           <p
             id={visibleError ? "composer-error" : "composer-status"}
             role={visibleError ? "alert" : undefined}
@@ -438,7 +467,7 @@ function TopicCards({ ids, locale }: { ids: readonly string[] | undefined; local
           {HASSANIYA_GAP}
         </p>
       ) : null}
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="grid gap-2 @min-[40rem]:grid-cols-2">
         {cards.map((card) => (
           <li key={card.entry.id} className="rounded-xl border border-electric/40 bg-white px-3 py-2 text-navy">
             <p

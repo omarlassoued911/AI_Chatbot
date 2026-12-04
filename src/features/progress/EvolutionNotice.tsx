@@ -15,7 +15,7 @@ export function EvolutionNotice({ generation, locale, onDismiss }: EvolutionNoti
       aria-labelledby="evolution-heading"
       role="status"
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 @min-[40rem]:px-6">
         <p className="font-mono text-xs tracking-wide text-slate uppercase">{t(locale, "evolutionKicker")}</p>
         <h2 id="evolution-heading" className="text-xl font-semibold text-navy">
           {tf(locale, "evolutionTitle", { generation, method })}
