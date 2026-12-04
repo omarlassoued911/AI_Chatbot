@@ -815,10 +815,10 @@ const quizzes: readonly QuizSpec[] = [
         ),
         correctId: "g5q2c",
         explanation: text(
-          "Ashish Vaswani and colleagues at Google introduced the Transformer, a text-translation architecture that uses attention and does not use recurrence. It is a methods paper, not a claim that a machine understands language. This exhibit does not run a Transformer.",
-          "Ashish Vaswani et ses collègues chez Google ont présenté le Transformer, une architecture de traduction qui utilise l’attention et n’utilise pas la récurrence. C’est un article de méthode, pas une affirmation qu’une machine comprend le langage. Cette exposition n’exécute pas un Transformer.",
-          "قدّم Ashish Vaswani وزملاؤه في Google بنية Transformer، وهي بنية لترجمة النص تعتمد على الانتباه ولا تستعمل التكرار. هي مقالة منهج، لا ادعاء بأن آلة تفهم اللغة. هذا المعرض لا يشغّل Transformer.",
-          "Ashish Vaswani والناس معاه في Google قدمو Transformer، بنية تترجم النص بالانتباه وما تستعملش التكرار. هاذي مقالة طريقة، ما هيش قول إن الآلة تفهم اللغة. هاذ المعرض ما يشغلش Transformer.",
+          "Ashish Vaswani and colleagues at Google introduced the Transformer, a text-translation architecture that uses attention and does not use recurrence. It is a methods paper, not a claim that a machine understands language. EVOLVE can use a small Transformer encoder to match questions by meaning, but it never uses one to write answers.",
+          "Ashish Vaswani et ses collègues chez Google ont présenté le Transformer, une architecture de traduction qui utilise l’attention et n’utilise pas la récurrence. C’est un article de méthode, pas une affirmation qu’une machine comprend le langage. EVOLVE peut utiliser un petit encodeur Transformer pour relier les questions par le sens, mais jamais pour écrire les réponses.",
+          "قدّم Ashish Vaswani وزملاؤه في Google بنية Transformer، وهي بنية لترجمة النص تعتمد على الانتباه ولا تستعمل التكرار. هي مقالة منهج، لا ادعاء بأن آلة تفهم اللغة. يمكن لـ EVOLVE استعمال مُرمِّز Transformer صغير لمطابقة الأسئلة حسب المعنى، لكنه لا يستعمله أبدًا لكتابة الإجابات.",
+          "Ashish Vaswani والناس معاه في Google قدمو Transformer، بنية تترجم النص بالانتباه وما تستعملش التكرار. هاذي مقالة طريقة، ما هيش قول إن الآلة تفهم اللغة. EVOLVE يقدر يستعمل مرمّز Transformer صغير باش يربط الأسئلة بالمعنى، ولكن ما يستعملوش أبدًا باش يكتب الردود.",
         ),
         options: [
           {

@@ -13,14 +13,10 @@ const carryPhrases = [
   "why",
   "more",
   "example",
-  "that",
-  "this",
-  "it",
   "dis m en plus",
   "continuez",
   "pourquoi",
   "exemple",
-  "cela",
   "المزيد",
   "أكمل",
   "اكمل",
@@ -28,13 +24,21 @@ const carryPhrases = [
   "كمل",
   "لماذا",
   "مثال",
-  "ذلك",
-  "هذا",
 ];
+
+/**
+ * Pronouns point back to the previous topic only in a short message ("why is that?", "tell me
+ * about it"). In a full question they are usually grammar ("the mould that killed bacteria"), and
+ * treating them as a follow-up would hijack a new question before keyword or neural search ran.
+ */
+const pronounPhrases = ["that", "this", "it", "cela", "ذلك", "هذا"];
+const PRONOUN_FOLLOW_UP_MAX_WORDS = 6;
 
 export function isCarryForward(message: string): boolean {
   const normalized = normalizeMessage(message);
-  return carryPhrases.some((phrase) => hasPhrase(normalized, phrase));
+  if (carryPhrases.some((phrase) => hasPhrase(normalized, phrase))) return true;
+  const words = normalized.split(/\s+/).filter((word) => word.length > 0).length;
+  return words <= PRONOUN_FOLLOW_UP_MAX_WORDS && pronounPhrases.some((phrase) => hasPhrase(normalized, phrase));
 }
 
 export function asksForExample(message: string): boolean {

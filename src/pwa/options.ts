@@ -20,8 +20,15 @@ export const pwaManifest = {
   ],
 } satisfies Partial<ManifestOptions>;
 
-/** Above the 118,308,185-byte quantized ONNX file. The unused hashed WASM copy stays out of the cache. */
-export const PRECACHE_FILE_LIMIT_BYTES = 140 * 1024 * 1024;
+/**
+ * The core offline app (shell, engines, knowledge, quizzes, passages.json) is small. The ~155 MB
+ * neural model, tokenizer and WASM runtime are NOT precached: they form the optional offline AI
+ * pack in src/ml/aiPack.ts. This limit also stops any large asset from slipping into the precache.
+ */
+export const PRECACHE_FILE_LIMIT_BYTES = 3 * 1024 * 1024;
+
+/** Paths left to the offline AI pack (and the unused hashed WASM copy Vite emits). */
+export const AI_PACK_GLOB_IGNORES = ["**/models/**", "**/onnx/*.wasm", "**/assets/ort-wasm-*"];
 
 export const pwaOptions: Partial<VitePWAOptions> = {
   registerType: "prompt",
@@ -32,7 +39,7 @@ export const pwaOptions: Partial<VitePWAOptions> = {
   manifest: pwaManifest,
   injectManifest: {
     globPatterns: ["**/*.{js,css,html,svg,png,ico,webmanifest,onnx,wasm,mjs,json}"],
-    globIgnores: ["**/simulator.html", "**/simulator-*.js", "**/assets/ort-wasm-*"],
+    globIgnores: ["**/simulator.html", "**/simulator-*.js", ...AI_PACK_GLOB_IGNORES],
     maximumFileSizeToCacheInBytes: PRECACHE_FILE_LIMIT_BYTES,
     injectionPoint: "self.__WB_MANIFEST",
   },

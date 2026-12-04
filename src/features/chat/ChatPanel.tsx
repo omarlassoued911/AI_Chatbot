@@ -227,6 +227,15 @@ export function ChatPanel({
                     {coverageLabel(locale, message.coverage)}
                   </p>
                 ) : null}
+                {message.retrieval ? (
+                  <p
+                    className="mt-2 inline-flex rounded-full border border-electric/30 bg-white px-2.5 py-0.5 text-xs leading-5 text-navy"
+                    title={t(locale, "neuralMatchDetail")}
+                  >
+                    {tf(locale, "neuralMatch", { score: message.retrieval.score.toFixed(2) })}
+                    <span className="sr-only">. {t(locale, "neuralMatchDetail")}</span>
+                  </p>
+                ) : null}
                 {message.followUps && message.followUps.length > 0 ? (
                   <div className="mt-3 flex flex-wrap gap-2" aria-label={t(locale, "suggestedReplies")}>
                     {message.followUps.map((followUp) => (

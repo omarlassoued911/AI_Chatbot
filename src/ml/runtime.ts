@@ -1,4 +1,5 @@
 import { env, pipeline, type FeatureExtractionPipeline, type Tensor } from "@huggingface/transformers";
+import { AI_PACK_CACHE, isAiPackPath } from "./aiPackManifest.ts";
 
 /** Quantized ONNX export published for Transformers.js. Served from /models. */
 export const LOCAL_EMBEDDING_MODEL = "Xenova/multilingual-e5-small";
@@ -13,6 +14,17 @@ function requestUrl(input: RequestInfo | URL): string {
   if (typeof input === "string") return input;
   if (input instanceof URL) return input.href;
   return input.url;
+}
+
+/**
+ * Model and WASM files come only from the offline AI pack cache, which the visitor fills on
+ * request. A missing file is a 404 here, never a silent 155 MB download during a chat.
+ */
+async function fromAiPack(pathname: string): Promise<Response> {
+  if (typeof caches === "undefined") throw new Error("Offline AI pack storage is unavailable in this browser.");
+  const cache = await caches.open(AI_PACK_CACHE);
+  const stored = await cache.match(pathname, { ignoreSearch: true, ignoreVary: true });
+  return stored ?? new Response(null, { status: 404, statusText: "Not in the offline AI pack" });
 }
 
 /** Point Transformers.js at the vendored files and refuse every remote model host. */
@@ -31,6 +43,8 @@ export function configureLocalEmbedder(): void {
   const guardedFetch: typeof fetch = async (input, init) => {
     const url = requestUrl(input);
     if (remoteHost.test(url)) throw new Error(`Blocked remote model request: ${url}`);
+    const target = new URL(url, location.href);
+    if (target.origin === location.origin && isAiPackPath(target.pathname)) return fromAiPack(target.pathname);
     return nativeFetch(input, init);
   };
   globalThis.fetch = guardedFetch;

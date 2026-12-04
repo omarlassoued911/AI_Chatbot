@@ -63,8 +63,10 @@ describe("installed app cache", () => {
     expect(pwaManifest.icons.map((icon) => icon.sizes)).toEqual(["192x192", "512x512", "512x512"]);
     expect(pwaOptions.strategies).toBe("injectManifest");
     expect(pwaOptions.injectManifest?.globPatterns?.join(" ")).toContain("js,css,html");
-    expect(pwaOptions.injectManifest?.globPatterns?.join(" ")).toContain("onnx,wasm,mjs,json");
-    expect(pwaOptions.injectManifest?.maximumFileSizeToCacheInBytes).toBeGreaterThan(118_308_185);
+    expect(pwaOptions.injectManifest?.globPatterns?.join(" ")).toContain("mjs,json");
+    // The neural model is an optional download, never part of the core precache.
+    expect(pwaOptions.injectManifest?.maximumFileSizeToCacheInBytes).toBeLessThan(17_082_730);
+    expect(pwaOptions.injectManifest?.globIgnores).toEqual(expect.arrayContaining(["**/models/**", "**/onnx/*.wasm"]));
     expect(JSON.stringify(pwaOptions.injectManifest?.globIgnores)).toContain("simulator");
     expect(JSON.stringify(pwaOptions.injectManifest?.globIgnores)).toContain("ort-wasm-");
     expect(JSON.stringify(pwaOptions)).not.toContain("https://");

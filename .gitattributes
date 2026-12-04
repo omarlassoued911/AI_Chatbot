@@ -1,1 +1,12 @@
 public/models/Xenova/multilingual-e5-small/onnx/model_quantized.onnx filter=lfs diff=lfs merge=lfs -text
+
+# Vendored model/runtime assets are byte-exact: size checks in src/ml/embed.test.ts
+# and service-worker revisions depend on them. Never convert their line endings,
+# even when core.autocrlf=true (the Git for Windows default).
+public/models/**/*.json text eol=lf
+public/retrieval/*.json text eol=lf
+src/ml/calibration.json text eol=lf
+public/onnx/*.mjs text eol=lf
+public/onnx/*.wasm binary
+public/**/*.svg text eol=lf
+public/**/*.png binary

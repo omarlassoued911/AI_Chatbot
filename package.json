@@ -9,7 +9,9 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "embeddings": "node scripts/generate-embeddings.mjs",
+    "embeddings:check": "node scripts/generate-embeddings.mjs --check"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

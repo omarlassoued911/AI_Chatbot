@@ -1,4 +1,6 @@
 import { lazy, Suspense, useState } from "react";
+import { AiPackPanel } from "../features/aiPack/AiPackPanel.tsx";
+import { useAiPack } from "../features/aiPack/useAiPack.ts";
 import { ChatPanel } from "../features/chat/ChatPanel.tsx";
 import { useConversation } from "../features/chat/useConversation.ts";
 import { useQuizAttempts } from "../features/quiz/useQuizAttempts.ts";
@@ -33,6 +35,7 @@ export default function App() {
   const generation = progress.unlockedGeneration;
   const conversation = useConversation(generation, locale);
   const quizAttempts = useQuizAttempts();
+  const aiPack = useAiPack(generation);
   const [openQuiz, setOpenQuiz] = useState<GenerationId | null>(null);
   const active = generations.find((item) => item.id === generation) ?? generations[0];
   const quizGeneration = openQuiz !== null && openQuiz <= generation ? openQuiz : null;
@@ -57,7 +60,7 @@ export default function App() {
               Ev
             </span>
             <div>
-              <p className="font-mono text-xs tracking-[0.18em] text-gold uppercase">
+              <p dir="ltr" className="font-mono text-xs tracking-[0.18em] text-gold uppercase">
                 2006 — 2046
               </p>
               <h1 className="text-2xl leading-none font-semibold tracking-tight">
@@ -180,6 +183,7 @@ export default function App() {
               );
             })}
           </ol>
+          <AiPackPanel locale={locale} pack={aiPack} />
         </aside>
       </main>
     </div>

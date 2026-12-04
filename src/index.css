@@ -121,3 +121,9 @@ article[data-generation="5"] {
     transform: none;
   }
 }
+
+/* Monospace cells and letter-spacing split joined Arabic letters apart. RTL labels use the UI font. */
+[dir="rtl"] .font-mono:not([dir="ltr"]) {
+  font-family: inherit;
+  letter-spacing: 0;
+}

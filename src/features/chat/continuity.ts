@@ -19,7 +19,12 @@ export function revisitQuestion(
   if (!earlierReply?.generation || earlierReply.generation === activeGeneration) {
     return null;
   }
-  return question;
+  // Once the active generation has answered the first question again, the button has done its job.
+  const alreadyRevisited = messages.some((item, index) => {
+    const next = messages[index + 1];
+    return item.role === "user" && item.text === question && next?.role === "assistant" && next.generation === activeGeneration;
+  });
+  return alreadyRevisited ? null : question;
 }
 
 export function appendRevisit(
