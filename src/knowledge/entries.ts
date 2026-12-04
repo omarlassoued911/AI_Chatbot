@@ -396,7 +396,7 @@ export const knowledgeEntries: readonly KnowledgeEntry[] = [
     whyItMatters:
       "The architecture was widely reused for later text systems. Reuse of an architecture is not the same thing as one paper inventing those later products.",
     impact:
-      "Attention-based models became a common building block in language technology. This offline assistant does not run a Transformer; it only stores a reviewed description of the paper.",
+      "Attention-based models became a common building block in language technology. EVOLVE itself can use a small Transformer encoder (multilingual-e5-small, in the optional offline AI pack) to match a question to a stored entry by meaning. It does not use a generative Transformer: every answer is written from reviewed, stored text.",
     relatedEntryIds: ["alexnet", "eliza"],
     aliases: ["transformer", "attention is all you need", "vaswani", "ترانسفورمر"],
     translations: {},

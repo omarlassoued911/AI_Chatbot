@@ -20,6 +20,17 @@ export interface EngineSection {
   kind: "fact" | "plan" | "scenario" | "uncertainty";
 }
 
+/**
+ * Present only when the local embedding model (multilingual-e5-small) changed which
+ * knowledge entry was cited. It selects an entry; it never writes reply text.
+ */
+export interface RetrievalTrace {
+  method: "semantic";
+  /** Cosine similarity between the question and the cited entry, from -1 to 1. */
+  score: number;
+  entryId: string;
+}
+
 export interface EngineResponse {
   text: string;
   generation: GenerationId;

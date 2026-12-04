@@ -58,6 +58,9 @@ describe("conversation continuity", () => {
     expect(next[3]?.generation).toBe(3);
     expect(next[3]?.knowledgeEntryIds).toEqual(["eliza"]);
     expect(next[3]?.text).toContain("Communications of the ACM");
+    // The button disappears after the revisit, and comes back when a newer generation unlocks.
+    expect(revisitQuestion(next, 3)).toBeNull();
+    expect(revisitQuestion(next, 4)).toBe("What is ELIZA?");
   });
 
   it("rejects a corrupt stored conversation and keeps a valid one", () => {

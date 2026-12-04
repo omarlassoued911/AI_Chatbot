@@ -88,6 +88,26 @@ export interface UiCopy {
   connectionOffline: string;
   updateReady: string;
   updateAction: string;
+  aiPackHeading: string;
+  aiPackIntro: string;
+  aiPackMissing: string;
+  aiPackDownload: string;
+  aiPackProgress: string;
+  aiPackCancel: string;
+  aiPackInstalled: string;
+  aiPackLoading: string;
+  aiPackReady: string;
+  aiPackFailed: string;
+  aiPackRetry: string;
+  aiPackRemove: string;
+  aiPackUnsupported: string;
+  aiPackErrorOffline: string;
+  aiPackErrorStorage: string;
+  aiPackErrorNetwork: string;
+  aiPackErrorIntegrity: string;
+  aiPackErrorAborted: string;
+  neuralMatch: string;
+  neuralMatchDetail: string;
 }
 
 const en: UiCopy = {
@@ -183,6 +203,26 @@ const en: UiCopy = {
     "Offline. This is not an error. Chat, quizzes, and saved conversations on this device keep working.",
   updateReady: "An update is ready. Conversations and quiz scores stay on this device.",
   updateAction: "Load update",
+  aiPackHeading: "Offline AI pack",
+  aiPackIntro: "Optional, about {size} MB, downloaded once. It adds a small local neural model (multilingual-e5-small, a Transformer encoder) that helps Generations 3–5 find the right stored entry by meaning. It never writes the answers.",
+  aiPackMissing: "Not installed. Generations 3–5 use keyword search only.",
+  aiPackDownload: "Download AI pack ({size} MB)",
+  aiPackProgress: "Downloading the AI pack: {percent}%",
+  aiPackCancel: "Cancel download",
+  aiPackInstalled: "Installed on this device. It works offline.",
+  aiPackLoading: "Loading the neural model on this device…",
+  aiPackReady: "Neural matching is ready.",
+  aiPackFailed: "The neural model could not start on this device. Replies use keyword search.",
+  aiPackRetry: "Try the neural model again",
+  aiPackRemove: "Remove AI pack",
+  aiPackUnsupported: "This browser cannot store the AI pack here. EVOLVE still answers with keyword search.",
+  aiPackErrorOffline: "You are offline. Connect once to download the AI pack.",
+  aiPackErrorStorage: "Not enough storage space for the AI pack. Nothing was saved.",
+  aiPackErrorNetwork: "The download was interrupted. Nothing was saved. You can try again.",
+  aiPackErrorIntegrity: "A downloaded file was incomplete or wrong, so it was discarded. You can try again.",
+  aiPackErrorAborted: "Download cancelled. Nothing was saved.",
+  neuralMatch: "Matched by meaning · neural embedding · similarity {score}",
+  neuralMatchDetail: "The local neural model chose this stored entry. The text itself is stored knowledge, not generated.",
 };
 
 const fr: UiCopy = {
@@ -278,6 +318,26 @@ const fr: UiCopy = {
     "Hors ligne. Ce n’est pas une erreur. La conversation, les quiz et les scores enregistrés sur cet appareil continuent de fonctionner.",
   updateReady: "Une mise à jour est prête. Les conversations et les scores de quiz restent sur cet appareil.",
   updateAction: "Charger la mise à jour",
+  aiPackHeading: "Pack IA hors ligne",
+  aiPackIntro: "Facultatif, environ {size} Mo, téléchargé une seule fois. Il ajoute un petit modèle neuronal local (multilingual-e5-small, un encodeur Transformer) qui aide les générations 3 à 5 à trouver la bonne fiche par le sens. Il n’écrit jamais les réponses.",
+  aiPackMissing: "Non installé. Les générations 3 à 5 utilisent seulement la recherche par mots-clés.",
+  aiPackDownload: "Télécharger le pack IA ({size} Mo)",
+  aiPackProgress: "Téléchargement du pack IA : {percent} %",
+  aiPackCancel: "Annuler le téléchargement",
+  aiPackInstalled: "Installé sur cet appareil. Il fonctionne hors ligne.",
+  aiPackLoading: "Chargement du modèle neuronal sur cet appareil…",
+  aiPackReady: "La recherche par le sens est prête.",
+  aiPackFailed: "Le modèle neuronal n’a pas pu démarrer sur cet appareil. Les réponses utilisent la recherche par mots-clés.",
+  aiPackRetry: "Réessayer le modèle neuronal",
+  aiPackRemove: "Supprimer le pack IA",
+  aiPackUnsupported: "Ce navigateur ne peut pas stocker le pack IA ici. EVOLVE répond toujours avec la recherche par mots-clés.",
+  aiPackErrorOffline: "Vous êtes hors ligne. Connectez-vous une fois pour télécharger le pack IA.",
+  aiPackErrorStorage: "Pas assez d’espace de stockage pour le pack IA. Rien n’a été enregistré.",
+  aiPackErrorNetwork: "Le téléchargement a été interrompu. Rien n’a été enregistré. Vous pouvez réessayer.",
+  aiPackErrorIntegrity: "Un fichier téléchargé était incomplet ou incorrect ; il a été supprimé. Vous pouvez réessayer.",
+  aiPackErrorAborted: "Téléchargement annulé. Rien n’a été enregistré.",
+  neuralMatch: "Trouvé par le sens · plongement neuronal · similarité {score}",
+  neuralMatchDetail: "Le modèle neuronal local a choisi cette fiche. Le texte lui-même vient de la base de connaissances, il n’est pas généré.",
 };
 
 const ar: UiCopy = {
@@ -373,6 +433,26 @@ const ar: UiCopy = {
     "دون اتصال. هذا ليس خطأ. تبقى المحادثة والاختبارات والنتائج المحفوظة على هذا الجهاز متاحة.",
   updateReady: "التحديث جاهز. تبقى المحادثات ونتائج الاختبار على هذا الجهاز.",
   updateAction: "تحميل التحديث",
+  aiPackHeading: "حزمة الذكاء الاصطناعي دون اتصال",
+  aiPackIntro: "اختيارية، حوالي {size} ميغابايت، تُنزَّل مرة واحدة. تضيف نموذجًا عصبيًا محليًا صغيرًا (multilingual-e5-small، وهو مُرمِّز من نوع Transformer) يساعد الأجيال من 3 إلى 5 على إيجاد المدخل المخزَّن المناسب حسب المعنى. لا يكتب الإجابات أبدًا.",
+  aiPackMissing: "غير مثبتة. الأجيال من 3 إلى 5 تستخدم البحث بالكلمات المفتاحية فقط.",
+  aiPackDownload: "تنزيل حزمة الذكاء الاصطناعي ({size} ميغابايت)",
+  aiPackProgress: "جارٍ تنزيل الحزمة: {percent}٪",
+  aiPackCancel: "إلغاء التنزيل",
+  aiPackInstalled: "مثبتة على هذا الجهاز. تعمل دون اتصال.",
+  aiPackLoading: "جارٍ تحميل النموذج العصبي على هذا الجهاز…",
+  aiPackReady: "المطابقة حسب المعنى جاهزة.",
+  aiPackFailed: "تعذّر تشغيل النموذج العصبي على هذا الجهاز. الردود تستخدم البحث بالكلمات المفتاحية.",
+  aiPackRetry: "إعادة محاولة النموذج العصبي",
+  aiPackRemove: "حذف الحزمة",
+  aiPackUnsupported: "لا يستطيع هذا المتصفح تخزين الحزمة هنا. يواصل EVOLVE الإجابة بالبحث بالكلمات المفتاحية.",
+  aiPackErrorOffline: "أنت غير متصل. اتصل مرة واحدة لتنزيل الحزمة.",
+  aiPackErrorStorage: "لا توجد مساحة تخزين كافية للحزمة. لم يُحفظ شيء.",
+  aiPackErrorNetwork: "انقطع التنزيل. لم يُحفظ شيء. يمكنك المحاولة مرة أخرى.",
+  aiPackErrorIntegrity: "وصل ملف ناقص أو غير صحيح فتم حذفه. يمكنك المحاولة مرة أخرى.",
+  aiPackErrorAborted: "أُلغي التنزيل. لم يُحفظ شيء.",
+  neuralMatch: "مطابقة حسب المعنى · تضمين عصبي · التشابه {score}",
+  neuralMatchDetail: "اختار النموذج العصبي المحلي هذا المدخل المخزَّن. النص نفسه معرفة مخزَّنة وليس نصًا مولَّدًا.",
 };
 
 const mey: UiCopy = {
@@ -468,6 +548,27 @@ const mey: UiCopy = {
     "النت مقطوع. هذا ما هوش عطل. الهدرة والأسئلة والنقاط اللي تخزنو يبقاو خدامين في هاذ الجهاز.",
   updateReady: "كاين تحديث. الهدرة والنقاط يبقاو في هاذ الجهاز.",
   updateAction: "جيب التحديث",
+  // Added December 2026 for the offline AI pack: curated, not yet reviewed by a native speaker.
+  aiPackHeading: "باكة الذكاء الاصطناعي بلا نت",
+  aiPackIntro: "ماهي لازمة، قريب من {size} ميغا، تنزلها مرة وحدة. تزيد موديل عصبي صغير في الجهاز (multilingual-e5-small، مرمّز Transformer) يعاون الطبقات من 3 لـ 5 يلقاو المعلومة المخزنة بالمعنى. ما يكتبش الردود.",
+  aiPackMissing: "ما هيش منزلة. الطبقات من 3 لـ 5 يقلبو بالكلمات بس.",
+  aiPackDownload: "نزّل الباكة ({size} ميغا)",
+  aiPackProgress: "الباكة تتنزل: {percent}٪",
+  aiPackCancel: "وقّف التنزيل",
+  aiPackInstalled: "منزلة في هاذ الجهاز. تخدم بلا نت.",
+  aiPackLoading: "الموديل العصبي يتحمّل في هاذ الجهاز…",
+  aiPackReady: "القلبة بالمعنى واجدة.",
+  aiPackFailed: "الموديل العصبي ما قدرش يبدا في هاذ الجهاز. الردود بالكلمات.",
+  aiPackRetry: "عاود جرّب الموديل",
+  aiPackRemove: "امسح الباكة",
+  aiPackUnsupported: "هاذ المتصفح ما يقدرش يخزن الباكة هنا. EVOLVE يبقى يرد بالكلمات.",
+  aiPackErrorOffline: "النت مقطوع. اتصل مرة وحدة باش تنزل الباكة.",
+  aiPackErrorStorage: "ما كاينش بلاصة كافية للباكة. ما تخزن شيء.",
+  aiPackErrorNetwork: "التنزيل تقطع. ما تخزن شيء. تقدر تعاود.",
+  aiPackErrorIntegrity: "ملف وصل ناقص ولا غالط وتمسح. تقدر تعاود.",
+  aiPackErrorAborted: "التنزيل توقف. ما تخزن شيء.",
+  neuralMatch: "لقيناه بالمعنى · تضمين عصبي · التشابه {score}",
+  neuralMatchDetail: "الموديل العصبي اللي في الجهاز هو اللي اختار هاذ المعلومة. الكلام نفسو مخزن، ما هوش مولّد.",
 };
 
 const catalog: Record<Locale, UiCopy> = { en, fr, ar, mey };

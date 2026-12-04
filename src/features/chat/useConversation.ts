@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { respondWithAttribution } from "../../engines/attribution.ts";
 import { getEngine } from "../../engines/registry.ts";
 import type { GenerationId, Locale } from "../../engines/types.ts";
 import { tf } from "../../i18n/ui.ts";
@@ -84,7 +85,7 @@ export function useConversation(generation: GenerationId, locale: Locale) {
       const semanticHits = shouldRetrieveSemantically(generation, validation.text, recentMessages)
         ? await retrieveSemantic(validation.text)
         : undefined;
-      const response = getEngine(generation).respond({
+      const response = respondWithAttribution(getEngine(generation), {
         message: validation.text,
         locale,
         recentMessages,
@@ -101,6 +102,7 @@ export function useConversation(generation: GenerationId, locale: Locale) {
         knowledgeEntryIds: response.knowledgeEntryIds,
         followUps: response.followUps,
         sections: response.sections,
+        ...(response.retrieval ? { retrieval: response.retrieval } : {}),
       };
       setMessages((current) => [...current, assistantMessage]);
       setAnnouncement(tf(locale, "replied", { generation: response.generation, text: response.text }));

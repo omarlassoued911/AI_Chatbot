@@ -342,14 +342,14 @@ function respondTo(request: EngineRequest): EngineResponse {
     return {
       text: line(
         locale,
-        "I retrieve curated entries from a local knowledge base and cite them. I am not a language model, and I do not search the web.",
-        "Je retrouve des fiches choisies dans une base locale et je les cite. Je ne suis pas un modèle de langue, et je ne cherche pas sur le web.",
-        "أسترجع مدخلات منتقاة من قاعدة محلية وأذكرها. لست نموذجًا لغويًا، ولا أبحث في الويب.",
-        "نجيب بطاقات مختارة من قاعدة في الجهاز ونذكرهم. ما نيش نموذج لغوي، وما نفتشش في الويب.",
+        "I retrieve curated entries from a local knowledge base and cite them. If the offline AI pack is installed, a small local neural model (multilingual-e5-small) can help me find an entry by meaning, but it does not write my replies. I am not a language model that generates text, and I do not search the web.",
+        "Je retrouve des fiches choisies dans une base locale et je les cite. Si le pack IA hors ligne est installé, un petit modèle neuronal local (multilingual-e5-small) peut m’aider à trouver une fiche par le sens, mais il n’écrit pas mes réponses. Je ne suis pas un modèle de langue qui génère du texte, et je ne cherche pas sur le web.",
+        "أسترجع مدخلات منتقاة من قاعدة محلية وأذكرها. إذا كانت حزمة الذكاء الاصطناعي دون اتصال مثبتة، يمكن لنموذج عصبي محلي صغير (multilingual-e5-small) أن يساعدني في إيجاد مدخل حسب المعنى، لكنه لا يكتب ردودي. لست نموذجًا لغويًا يولّد النص، ولا أبحث في الويب.",
+        "نجيب بطاقات مختارة من قاعدة في الجهاز ونذكرهم. إلا كانت الباكة منزلة، موديل عصبي صغير في الجهاز (multilingual-e5-small) يقدر يعاوني نلقى البطاقة بالمعنى، ولكن ما يكتبش ردودي. ما نيش نموذج لغوي يولّد الكلام، وما نفتشش في الويب.",
       ),
       generation: 3,
       knowledgeEntryIds: [],
-      followUps: ["What is ELIZA?"],
+      followUps: [line(locale, "What is ELIZA?", "Qu’est-ce que ELIZA ?", "ما هو ELIZA؟", "شن هو ELIZA؟")],
       sections: [
         {
           heading: line(locale, "Intent", "Intention", "القصد", "اشنو تبي"),
@@ -385,7 +385,7 @@ function respondTo(request: EngineRequest): EngineResponse {
       ),
       generation: 3,
       knowledgeEntryIds: [],
-      followUps: ["What is ELIZA?", "compare ELIZA and the Transformer"],
+      followUps: [line(locale, "What is ELIZA?", "Qu’est-ce que ELIZA ?", "ما هو ELIZA؟", "شن هو ELIZA؟"), line(locale, "compare ELIZA and the Transformer", "comparer ELIZA et le Transformer", "قارن ELIZA و Transformer", "قارن ELIZA و Transformer")],
       sections: [
         {
           heading: line(locale, "Intent", "Intention", "القصد", "اشنو تبي"),
@@ -514,7 +514,7 @@ function respondTo(request: EngineRequest): EngineResponse {
       ),
       generation: 3,
       knowledgeEntryIds: [],
-      followUps: ["What is ELIZA?"],
+      followUps: [line(locale, "What is ELIZA?", "Qu’est-ce que ELIZA ?", "ما هو ELIZA؟", "شن هو ELIZA؟")],
       sections: [
         {
           heading: line(locale, "Intent", "Intention", "القصد", "اشنو تبي"),

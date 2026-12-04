@@ -419,7 +419,7 @@ export const entryTranslations: Record<string, { fr: EntryCopy; ar: EntryCopy; m
       whyItMatters:
         "L’architecture a été largement réutilisée pour des systèmes de texte plus tardifs. Réutiliser une architecture n’est pas la même chose qu’un article inventant ces produits plus tardifs.",
       impact:
-        "Les modèles fondés sur l’attention sont devenus une brique courante de la technologie du langage. Cet assistant hors ligne n’exécute pas un Transformer ; il ne conserve qu’une description relue de l’article.",
+        "Les modèles fondés sur l’attention sont devenus une brique courante de la technologie du langage. EVOLVE peut lui-même utiliser un petit encodeur Transformer (multilingual-e5-small, dans le pack IA hors ligne facultatif) pour relier une question à une fiche par le sens. Il n’utilise pas de Transformer génératif : chaque réponse vient d’un texte relu et enregistré.",
     },
     ar: {
       status: reviewed,
@@ -430,7 +430,7 @@ export const entryTranslations: Record<string, { fr: EntryCopy; ar: EntryCopy; m
       whyItMatters:
         "أُعيد استعمال البنية على نطاق واسع في أنظمة نص لاحقة. إعادة استعمال بنية ليست هي أن مقالة واحدة اخترعت تلك المنتجات اللاحقة.",
       impact:
-        "صارت النماذج القائمة على الانتباه لبنة شائعة في تقنية اللغة. هذا المساعد غير المتصل لا يشغّل Transformer؛ هو يخزن فقط وصفًا مراجعًا للمقالة.",
+        "صارت النماذج القائمة على الانتباه لبنة شائعة في تقنية اللغة. يمكن لـ EVOLVE نفسه أن يستعمل مُرمِّز Transformer صغيرًا (multilingual-e5-small، ضمن حزمة الذكاء الاصطناعي الاختيارية دون اتصال) لربط السؤال بمدخل مخزَّن حسب المعنى. لكنه لا يستعمل Transformer توليديًا: كل إجابة مكتوبة من نص مراجع ومخزَّن.",
     },
     mey: {
       status: curated,
@@ -441,7 +441,7 @@ export const entryTranslations: Record<string, { fr: EntryCopy; ar: EntryCopy; m
       whyItMatters:
         "البنية تعاود استعمالها ياسر في أنظمة النص اللي جات. إعادة الاستعمال ما هيش إن مقالة وحدة اخترعت هاذك المنتجات.",
       impact:
-        "النماذج اللي على الانتباه ولات قطعة معروفة في تقنية اللغة. هاذ المساعد ما يشغلش Transformer؛ يخزن غير وصف متراجع للمقالة.",
+        "النماذج اللي على الانتباه ولات قطعة معروفة في تقنية اللغة. EVOLVE يقدر يستعمل مرمّز Transformer صغير (multilingual-e5-small، في الباكة اللي ماهي لازمة) باش يربط السؤال بمعلومة مخزنة بالمعنى. ما يستعملش Transformer يولّد الكلام: كل رد مكتوب من كلام متراجع ومخزن.",
     },
   },
 };

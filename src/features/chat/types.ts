@@ -3,6 +3,7 @@ import type {
   EngineSection,
   GenerationId,
   Locale,
+  RetrievalTrace,
 } from "../../engines/types.ts";
 
 export interface ChatMessage {
@@ -16,4 +17,5 @@ export interface ChatMessage {
   knowledgeEntryIds?: string[];
   followUps?: string[];
   sections?: EngineSection[];
+  retrieval?: RetrievalTrace;
 }

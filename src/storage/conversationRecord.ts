@@ -1,4 +1,4 @@
-import type { Coverage, GenerationId, Locale } from "../engines/types.ts";
+import type { Coverage, EngineSection, GenerationId, Locale, RetrievalTrace } from "../engines/types.ts";
 import type { ChatMessage } from "../features/chat/types.ts";
 
 export const CONVERSATION_RECORD_VERSION = 1;
@@ -12,6 +12,9 @@ export interface ConversationRecord {
 const locales = new Set<Locale>(["en", "fr", "ar", "mey"]);
 const generations = new Set<GenerationId>([1, 2, 3, 4, 5]);
 const coverages = new Set<Coverage>(["grounded", "partial", "not_found"]);
+const sectionKinds = new Set<EngineSection["kind"]>(["fact", "plan", "scenario", "uncertainty"]);
+const MAX_SECTIONS = 12;
+const MAX_SECTION_TEXT = 4000;
 
 export function parseStoredConversation(value: unknown): ChatMessage[] | null {
   if (value == null) return [];
@@ -69,7 +72,35 @@ function parseMessage(value: unknown): ChatMessage | null {
     if (!isStringList(message.followUps)) return null;
     parsed.followUps = message.followUps;
   }
+  // Optional display metadata added after version 1 shipped. A malformed value drops only
+  // that field, so an older or partly corrupted record never wipes the whole conversation.
+  const sections = parseSections(message.sections);
+  if (sections) parsed.sections = sections;
+  const retrieval = parseRetrieval(message.retrieval);
+  if (retrieval) parsed.retrieval = retrieval;
   return parsed;
+}
+
+function parseSections(value: unknown): EngineSection[] | undefined {
+  if (!Array.isArray(value) || value.length === 0 || value.length > MAX_SECTIONS) return undefined;
+  const sections: EngineSection[] = [];
+  for (const item of value) {
+    if (typeof item !== "object" || item === null) return undefined;
+    const { heading, body, kind } = item as Partial<EngineSection>;
+    if (typeof heading !== "string" || typeof body !== "string") return undefined;
+    if (heading.length > MAX_SECTION_TEXT || body.length > MAX_SECTION_TEXT) return undefined;
+    if (!kind || !sectionKinds.has(kind)) return undefined;
+    sections.push({ heading, body, kind });
+  }
+  return sections;
+}
+
+function parseRetrieval(value: unknown): RetrievalTrace | undefined {
+  if (typeof value !== "object" || value === null) return undefined;
+  const { method, score, entryId } = value as Partial<RetrievalTrace>;
+  if (method !== "semantic" || typeof entryId !== "string" || entryId.length > 64) return undefined;
+  if (typeof score !== "number" || !Number.isFinite(score) || score < -1 || score > 1) return undefined;
+  return { method, score, entryId };
 }
 
 function isStringList(value: unknown): value is string[] {
