@@ -37,8 +37,6 @@ interface ChatPanelProps {
   locale: Locale;
   conversation: Conversation;
   evolving?: boolean;
-  expanded: boolean;
-  onToggleExpanded: () => void;
 }
 
 export function ChatPanel({
@@ -48,8 +46,6 @@ export function ChatPanel({
   locale,
   conversation,
   evolving = false,
-  expanded,
-  onToggleExpanded,
 }: ChatPanelProps) {
   const {
     messages,
@@ -66,7 +62,6 @@ export function ChatPanel({
     storageAvailable,
   } = conversation;
   const listRef = useRef<HTMLOListElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
   const overLimit = draft.trim().length > MAX_MESSAGE_LENGTH;
   const earlierQuestion = revisitQuestion(messages, generation);
   const workspace = generation === 4 || generation === 5;
@@ -81,25 +76,14 @@ export function ChatPanel({
     list.scrollTop = list.scrollHeight;
   }, [messages, sending]);
 
-  useEffect(() => {
-    if (!expanded) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    sectionRef.current?.scrollIntoView({
-      block: "start",
-      behavior: reduceMotion ? "auto" : "smooth",
-    });
-  }, [expanded]);
-
   return (
     <section
-      ref={sectionRef}
       id="conversation"
       aria-busy={sending}
       aria-labelledby="conversation-heading"
       data-generation={generation}
       data-evolving={evolving ? "true" : "false"}
-      data-expanded={expanded ? "true" : "false"}
-      className="flex min-h-[22rem] min-w-0 scroll-mt-4 flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm"
+      className="flex min-h-[22rem] min-w-0 flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm"
     >
       <div
         className={
@@ -140,19 +124,6 @@ export function ChatPanel({
           </div>
         ) : (
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              aria-expanded={expanded}
-              aria-controls="conversation"
-              className={
-                workspace
-                  ? "inline-flex min-h-11 items-center justify-center rounded-xl border border-white/30 px-3 text-sm font-semibold text-white outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
-                  : "inline-flex min-h-11 items-center justify-center rounded-xl border border-navy/20 px-3 text-sm font-semibold outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
-              }
-              onClick={onToggleExpanded}
-            >
-              {expanded ? t(locale, "collapseConversation") : t(locale, "expandConversation")}
-            </button>
             {earlierQuestion ? (
               <button
                 type="button"

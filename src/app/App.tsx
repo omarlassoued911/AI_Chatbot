@@ -34,20 +34,12 @@ export default function App() {
   const conversation = useConversation(generation, locale);
   const quizAttempts = useQuizAttempts();
   const [openQuiz, setOpenQuiz] = useState<GenerationId | null>(null);
-  const [chatExpanded, setChatExpanded] = useState(false);
   const active = generations.find((item) => item.id === generation) ?? generations[0];
   const quizGeneration = openQuiz !== null && openQuiz <= generation ? openQuiz : null;
   const methodKey = active ? (`method${active.id}` as const) : "method1";
-  const gridColumns =
-    chatExpanded && !quizGeneration
-      ? "grid-cols-1"
-      : "@min-[64rem]:grid-cols-[minmax(0,1fr)_19rem]";
 
   return (
-    <div
-      data-chat-expanded={chatExpanded ? "true" : "false"}
-      className="evolve-shell @container flex min-h-full flex-col bg-cloud text-navy"
-    >
+    <div className="evolve-shell @container flex min-h-full flex-col bg-cloud text-navy">
       <a
         href={quizGeneration ? "#quiz" : "#conversation"}
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-20 focus:rounded-lg focus:bg-gold focus:px-3 focus:py-2 focus:font-medium focus:text-navy focus:outline-2 focus:outline-offset-2 focus:outline-electric"
@@ -105,7 +97,7 @@ export default function App() {
         <EvolutionNotice generation={progress.notice} locale={locale} onDismiss={progress.dismissNotice} />
       ) : null}
 
-      <main className={`mx-auto grid w-full max-w-6xl min-h-0 flex-1 items-start gap-4 px-4 py-4 @min-[40rem]:px-6 @min-[64rem]:py-6 ${gridColumns}`}>
+      <main className="mx-auto grid w-full max-w-6xl min-h-0 flex-1 items-start gap-4 px-4 py-4 @min-[40rem]:px-6 @min-[64rem]:py-6 @min-[64rem]:grid-cols-[minmax(0,1fr)_19rem]">
         {quizGeneration ? (
           <Suspense
             fallback={
@@ -133,10 +125,6 @@ export default function App() {
             locale={locale}
             conversation={conversation}
             evolving={progress.notice !== null}
-            expanded={chatExpanded}
-            onToggleExpanded={() => {
-              setChatExpanded((value) => !value);
-            }}
           />
         ) : null}
 
