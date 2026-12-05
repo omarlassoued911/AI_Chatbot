@@ -17,7 +17,7 @@ html {
 
 body {
   margin: 0;
-  min-height: 100%;
+  height: 100%;
   background: var(--color-cloud);
   color: var(--color-navy);
   font-family: var(--font-sans);
@@ -40,6 +40,41 @@ html[dir="rtl"] body {
 
 #root {
   min-height: 100svh;
+  container-type: inline-size;
+}
+
+.evolve-shell {
+  --evolve-chat-height: min(60rem, calc(100vh - 6rem));
+  overflow: hidden;
+}
+
+.evolve-shell > main {
+  overflow-y: auto;
+}
+
+@supports (height: 100svh) {
+  .evolve-shell {
+    --evolve-chat-height: min(60rem, calc(100svh - 6rem));
+  }
+}
+
+#conversation {
+  height: var(--evolve-chat-height);
+  max-height: 100%;
+}
+
+@container (max-width: 39.999rem) {
+  .evolve-shell {
+    max-height: 100vh;
+    max-height: 100svh;
+  }
+}
+
+@media (max-height: 40rem) {
+  .evolve-shell {
+    max-height: 100vh;
+    max-height: 100svh;
+  }
 }
 
 #quiz[data-generation="4"] {

@@ -83,13 +83,13 @@ export function ChatPanel({
       aria-labelledby="conversation-heading"
       data-generation={generation}
       data-evolving={evolving ? "true" : "false"}
-      className="flex h-[min(44rem,70vh)] min-h-[22rem] min-w-0 flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm"
+      className="flex min-h-[22rem] min-w-0 flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm"
     >
       <div
         className={
           workspace
-            ? "flex flex-col gap-3 border-b border-white/15 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5"
-            : "flex flex-col gap-3 border-b border-navy/10 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5"
+            ? "flex flex-col gap-3 border-b border-white/15 px-4 py-4 @min-[40rem]:flex-row @min-[40rem]:items-start @min-[40rem]:justify-between @min-[40rem]:px-5"
+            : "flex flex-col gap-3 border-b border-navy/10 px-4 py-4 @min-[40rem]:flex-row @min-[40rem]:items-start @min-[40rem]:justify-between @min-[40rem]:px-5"
         }
       >
         <div>
@@ -159,7 +159,7 @@ export function ChatPanel({
       <ol
         ref={listRef}
         aria-label={t(locale, "messagesLabel")}
-        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5 sm:px-5"
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5 @min-[40rem]:px-5"
       >
         {messages.length === 0 ? (
           <li className="max-w-xl rounded-2xl border border-navy/10 bg-cloud px-4 py-3 text-base leading-7 text-navy">
@@ -260,7 +260,7 @@ export function ChatPanel({
       </ol>
 
       <form
-        className="border-t border-navy/10 px-4 py-4 sm:px-5"
+        className="border-t border-navy/10 px-4 py-4 @min-[40rem]:px-5"
         onSubmit={(event) => {
           event.preventDefault();
           void send();
@@ -295,7 +295,7 @@ export function ChatPanel({
             }
           }}
         />
-        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-3 flex flex-col gap-3 @min-[26rem]:flex-row @min-[26rem]:items-center @min-[26rem]:justify-between">
           <p
             id={visibleError ? "composer-error" : "composer-status"}
             role={visibleError ? "alert" : undefined}
@@ -447,7 +447,7 @@ function TopicCards({ ids, locale }: { ids: readonly string[] | undefined; local
           {HASSANIYA_GAP}
         </p>
       ) : null}
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="grid gap-2 @min-[40rem]:grid-cols-2">
         {cards.map((card) => (
           <li key={card.entry.id} className="rounded-xl border border-electric/40 bg-white px-3 py-2 text-navy">
             <p

@@ -29,3 +29,6 @@ dist-ssr
 
 # Cloudflare Wrangler local cache
 .wrangler
+
+# Superpowers execution scratch
+.superpowers/

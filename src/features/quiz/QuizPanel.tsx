@@ -58,9 +58,9 @@ export function QuizPanel({ generation, locale, latest, onSave, onClose }: QuizP
       id="quiz"
       aria-labelledby="quiz-heading"
       data-generation={generation}
-      className="flex min-h-[22rem] min-w-0 flex-col rounded-2xl border border-navy/10 bg-white p-4 text-navy shadow-sm sm:p-5"
+      className="flex min-h-[22rem] min-w-0 flex-col rounded-2xl border border-navy/10 bg-white p-4 text-navy shadow-sm @min-[40rem]:p-5"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-3 @min-[40rem]:flex-row @min-[40rem]:items-start @min-[40rem]:justify-between">
         <div>
           <p className="font-mono text-xs tracking-wide text-slate uppercase">
             {tf(locale, "generationName", { id: generation })}

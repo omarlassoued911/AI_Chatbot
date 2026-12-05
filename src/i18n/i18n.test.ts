@@ -186,3 +186,5 @@ describe("engines follow the selected language", () => {
     expect(`${english.text}\n${arabic.text}`).toMatch(/[\u0600-\u06FF]/);
   });
 });
+
+
