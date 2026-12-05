@@ -1,4 +1,4 @@
-# Chat conversation expand — design
+# Chat conversation sizing — design
 
 Date: 2026-12-05
 Status: approved
@@ -6,162 +6,140 @@ Branch: `fix/chat-conversation-size`
 
 ## Intent
 
-The conversation panel is too short to show a whole reply. At a 1280×720
-viewport it is 504px tall; the header takes 81px and the composer takes 225px,
-leaving only 196px for messages. The user wants the block to become bigger on
-demand, pushing the surrounding layout, and wants the result to look
-professional and clean.
+The conversation panel is too short to show a whole reply. The first attempt
+added a text Expand/Collapse button, but the user rejected it as unprofessional:
+the conversation should feel like a chat surface, not a settings panel. The
+approved direction is to remove the control entirely and keep the conversation
+large at all times.
 
-EVOLVE also has to be ready to live inside a small floating widget in the
-museum site. The current work is standalone only; the integration itself is out
-of scope, but the layout must not assume it owns the whole browser window.
+EVOLVE still has to work inside a small floating widget later. The integration
+is out of scope, but the layout must not assume it owns the whole browser
+window.
 
 ## Chosen approach
 
-**B — explicit Expand / Collapse button.** A control in the conversation header
-toggles a larger focus state. It is predictable, accessible, and does not reflow
-the page just because the composer received focus.
+**B — always large, no control.** Remove the Expand/Collapse button and all of
+its state. The conversation is always sized for reading. On short viewports the
+page scrolls naturally. The Generations sidebar stays beside the chat on wide
+containers and stacks below on narrow containers.
 
 Alternatives considered:
 
-- **A — grow on focus.** Matches "click to chat" literally, but the page jumps
-  as soon as the composer is focused. Rejected for that unpredictability.
-- **C — only increase the fixed height.** Simplest, but it does not give the
-  user a way to reclaim the page when they are not chatting.
+- **A — drag handle.** A grip on the panel edge, drag to resize. More control,
+  but it is still an extra interaction and the user asked for no controls.
+- **C — auto-expand.** Grow on composer focus/send. No visible control, but the
+  page moves on its own and the user rejected unpredictable reflow.
 
 ## Goals
 
-- The default panel is slightly taller than today.
-- One click expands the conversation to near the available height.
-- On wide containers the Generations sidebar drops below the conversation so the
-  chat gets the full width; on narrow containers the existing stacked layout
-  already pushes it down.
-- The expanded state is easy to reverse and clearly labelled.
-- The layout responds to its own container width, not only the browser window.
-- A host can embed the app in a small frame and clamp the panel to that frame.
+- Remove the Expand/Collapse button, its state, copy, and tests.
+- Keep the conversation at a comfortable reading height at all times.
+- Keep the Generations sidebar beside the chat on wide containers; stack it
+  below on narrow containers.
+- Keep the container-aware layout and the small-frame widget behavior.
+- Preserve the existing palette, architecture, engines, storage, composer
+  behavior, and message-generation rules.
 
 ## Non-goals
 
-- No modal/overlay, no focus trap, no fullscreen API.
-- No change to the conversation engine, storage, composer, or message rules.
-- No implementation of the museum widget or its host page.
+- No resize handle, no auto-expand, no modal, no fullscreen.
+- No museum widget or host-page integration.
 - No unrelated visual redesign.
 
-## Container-aware embedding contract
+## Layout contract
 
-The app shell becomes the layout container:
+The app shell is the content container; `#root` is the outer query container.
 
-- `App.tsx` adds `@container` to the shell, so every responsive variant inside
-  it answers the shell's width. A 480px-wide widget stacks the layout even on a
-  1600px browser window.
-- Existing `sm:` / `lg:` layout variants in `App.tsx`, `ChatPanel.tsx`,
-  `QuizPanel.tsx`, and `EvolutionNotice.tsx` become container variants
-  (`@min-[40rem]:` and `@min-[64rem]:`) so they follow the container.
-- The main grid uses `@min-[64rem]:grid-cols-[minmax(0,1fr)_19rem]`; below that
-  it is one column. The expanded state forces one column so the sidebar moves
-  below the chat.
-- `main` gets `min-h-0` so a host that gives the shell a definite height lets
-  the panel clamp instead of overflowing the parent.
-- The shell no longer uses `min-h-svh`; standalone height still comes from
-  `#root { min-height: 100svh }`. A host can size the shell directly.
+- `App.tsx` keeps the `evolve-shell @container` shell and the
+  `@min-[64rem]:grid-cols-[minmax(0,1fr)_19rem]` main grid. There is no
+  conditional one-column state.
+- `main` keeps `min-h-0`; a host that gives the shell a definite height can
+  clamp it.
+- The panel is always `min(60rem, calc(100vh - 6rem))`, with the `svh`
+  progressive enhancement:
+  `min(60rem, calc(100svh - 6rem))`.
+- `#conversation` keeps `max-height: 100%`; the message list keeps
+  `overflow-y-auto`.
+- At 1280×720 the panel is 624px tall and the message list is about 316px.
+  The page scrolls about 104px to reach the composer. On taller screens it fits.
+- On wide containers the sidebar stays in the second column. The page height is
+  driven by the taller sidebar, not by stacking the chat and sidebar.
+- Below `64rem` the grid is one column and the sidebar follows the chat.
 
 ### Small containers (widget frame)
 
-A narrow container must behave like a widget, not like a page that grows past
-its frame. Below `40rem` the shell switches to a frame-sized mode:
+Below `40rem` the shell behaves like a widget rather than a page that grows past
+its frame:
 
-- `.evolve-shell` is capped at `100svh` and scrolls `main` internally, so the
-  host page does not grow when the chat is taller than the frame.
-- The site header becomes a compact row: the tagline is hidden below `40rem`
-  and the logo, language selector, and connection status stay visible.
-- While the conversation is expanded, the site header is hidden entirely so
-  the chat can use the frame height. Collapsing restores it.
-- The expanded height cap becomes `min(60rem, calc(100svh - 2rem))` in this
-  mode, matching the space actually available inside the frame.
-- The composer footer switches to a row at `26rem` so the status text and Send
-  button do not stack in a 390–420px widget.
-- `#root` is the outer query container for these shell-level rules; the shell
-  remains the query container for the content grid.
+- `.evolve-shell` is capped at `100svh` and scrolls `main` internally.
+- The site header becomes a compact row; the tagline is hidden below `40rem`.
+- The composer footer switches to a row at `26rem`.
+- The site header stays visible because there is no expand state to hide it.
+- The conversation keeps the large height; `main` scrolls to the composer and
+  the sidebar below it. At 418×598 the panel is 500px with a 132px list; at
+  318×598 the list is 76px, so `main` scrolls the composer into view.
 - If a host is shorter than the panel's `min-h-[22rem]` floor, `main` scrolls.
 
-The shell carries `data-chat-expanded="true|false"` so the small-container
-header rule can follow the conversation state without a second React tree.
+## Removed behavior
 
-### Panel height
-
-Height is expressed through two CSS custom properties on `.evolve-shell`:
-
-```css
-.evolve-shell {
-  --evolve-chat-compact-height: min(46rem, 74vh);
-  --evolve-chat-expanded-height: min(60rem, calc(100vh - 6rem));
-}
-@supports (height: 100svh) {
-  .evolve-shell {
-    --evolve-chat-compact-height: min(46rem, 74svh);
-    --evolve-chat-expanded-height: min(60rem, calc(100svh - 6rem));
-  }
-}
-```
-
-`#conversation` uses `height: var(--evolve-chat-compact-height)` and
-`height: var(--evolve-chat-expanded-height)` when expanded, plus
-`max-height: 100%`. In an iframe `svh` is the frame height; in a host page the
-host can override the two properties to match the widget's available height.
-The `max-height` clamp and the message list's `overflow-y-auto` keep the panel
-inside its parent and scrollable when space is tight.
-
-## Design
-
-### State and layout
-
-`App.tsx` owns `chatExpanded` because the main grid has to reflow. It passes
-`expanded` and `onToggleExpanded` to `ChatPanel`. The grid uses the container
-two-column layout normally and `grid-cols-1` while the chat is expanded and no
-quiz is open.
-
-### Panel sizing
-
-- Compact: `min(46rem, 74vh)` / `min(46rem, 74svh)` (up from
-  `min(44rem, 70vh)`).
-- Expanded: `min(60rem, calc(100vh - 6rem))` /
-  `min(60rem, calc(100svh - 6rem))`.
-- `min-h-[22rem]` stays so short viewports remain usable.
-- The `#conversation` rule in `index.css` gains a `height 300ms ease`
-  transition inside the existing `prefers-reduced-motion: no-preference` block,
-  so the height snaps under reduced motion.
-
-### Control
-
-The header action row gains a secondary button, styled like "New conversation",
-placed before the existing actions. It uses `aria-expanded` and
-`aria-controls="conversation"`, and its label switches between "Expand" and
-"Collapse". Focus stays on the button after the toggle.
-
-New UI copy keys, added to all four locales:
-
-| key | en | fr | ar | mey |
-| --- | --- | --- | --- | --- |
-| `expandConversation` | Expand | Agrandir | توسيع | كبّر |
-| `collapseConversation` | Collapse | Réduire | تصغير | صغّر |
-
-### What is left to the builder
-
-Exact easing curve and the precise expanded height cap, if a screenshot at the
-target viewport or widget size suggests a different value. Whether the host
-overrides the height properties is a future integration decision.
+- `chatExpanded` state in `App.tsx`.
+- `expanded` / `onToggleExpanded` props on `ChatPanel`.
+- `data-expanded` on the conversation and `data-chat-expanded` on the shell.
+- `expandConversation` / `collapseConversation` copy in all four locales and
+  the dedicated i18n test.
+- The expand-only `scrollIntoView` effect and `scroll-mt-4`.
+- The `height 300ms ease` transition.
+- The small-container rule that hid the site header while expanded.
 
 ## Verification
 
 - `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`.
-- Browser check at 1280×720: compact and expanded screenshots, measured panel
-  and message-list heights, `aria-expanded` state, and the sidebar position.
-- Container check: narrow the shell (or `#root`) to a widget width while the
-  browser stays wide, and confirm the grid stacks and the sidebar moves below.
-- Widget frame check: embed at ≈418×598 and ≈320×598; confirm the shell stays
-  inside the frame, the site header hides while expanded, the message list has
-  usable height, and there is no horizontal overflow.
-- Narrow viewport (≈390px and ≈360×600) and RTL locale check.
-- Keyboard: Tab to the button, Enter/Space toggles, focus stays on the button.
-- Reduced motion: emulate `prefers-reduced-motion: reduce` and confirm the
-  height change is not animated.
+- Browser at 1280×720: panel 624px, list ~316px, no
+  `button[aria-expanded]`, sidebar beside the chat.
+- Browser at 390×844: panel 748px, sidebar below, no horizontal overflow.
+- Widget frame at 418×598 and 318×598: shell stays inside the frame, `main`
+  scrolls, no horizontal overflow.
+- Arabic and Hassaniya RTL: no overflow, existing labels intact.
+- Reduced motion: no height transition.
+- Before/after screenshots.
+
+## Verification results (2026-12-05)
+
+Commands:
+
+- `npm run typecheck` — pass.
+- `npm test` — 17 files, 129 tests pass.
+- `npm run lint` — pass.
+- `npm run build` — pass; only the pre-existing `main-*.js` chunk-size warning.
+
+Browser (Chromium, dev server):
+
+| Surface | Panel | List | Sidebar | Overflow |
+| --- | --- | --- | --- | --- |
+| 1280×720 | 624px | 316px | beside (784 + 304px grid) | none |
+| 390×844 | 748px | 324px | below | none |
+| Widget 418×598 | 500px | 132px | below | none; `main` scrolls |
+| Widget 318×598 | 500px | 76px | below | none; `main` scrolls |
+
+- At 1280×720 the page is 1055px tall because the sidebar is taller than the
+  chat; the page scrolls 104px to bring the composer fully into view.
+- At 390×844 and in both widget frames the shell is exactly the frame height and
+  `main` scrolls internally. Scrolling 96–168px aligns the composer with the
+  bottom of the frame.
+- `#conversation button[aria-expanded]` is absent everywhere.
+- French, Arabic, and Hassaniya render with the expected labels and direction.
+  Arabic and Hassaniya are RTL with no horizontal overflow, and the sidebar
+  still occupies the second grid column (visually on the left).
+- `prefers-reduced-motion: reduce` yields `transition-duration: 0s`; the
+  conversation has no height transition even when motion is allowed.
+
+Screenshots (in `C:\Users\Omar\AppData\Local\Temp\opencode\`):
+
+- Button version (rejected): `evolve-compact.png`, `evolve-expanded.png`.
+- Always large: `evolve-always-large-1280.png`, `evolve-always-large-390.png`,
+  `evolve-always-large-390-bottom.png`, `evolve-always-large-fr.png`,
+  `evolve-always-large-ar.png`, `evolve-always-large-mey.png`,
+  `evolve-always-large-widget-418.png`,
+  `evolve-always-large-widget-418-bottom.png`,
+  `evolve-always-large-widget-318.png`,
+  `evolve-always-large-widget-318-bottom.png`.
