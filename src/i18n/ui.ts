@@ -31,8 +31,6 @@ export interface UiCopy {
   keepMessages: string;
   revisit: string;
   newConversation: string;
-  expandConversation: string;
-  collapseConversation: string;
   you: string;
   reply: string;
   generationMeta: string;
@@ -125,8 +123,6 @@ const en: UiCopy = {
   keepMessages: "Keep messages",
   revisit: "Revisit your first question",
   newConversation: "New conversation",
-  expandConversation: "Expand",
-  collapseConversation: "Collapse",
   you: "You",
   reply: "Reply",
   generationMeta: "Generation {generation} · {method} · {era}",
@@ -222,8 +218,6 @@ const fr: UiCopy = {
   keepMessages: "Garder les messages",
   revisit: "Reposer votre première question",
   newConversation: "Nouvelle conversation",
-  expandConversation: "Agrandir",
-  collapseConversation: "Réduire",
   you: "Vous",
   reply: "Réponse",
   generationMeta: "Génération {generation} · {method} · {era}",
@@ -319,8 +313,6 @@ const ar: UiCopy = {
   keepMessages: "الإبقاء على الرسائل",
   revisit: "أعد طرح سؤالك الأول",
   newConversation: "محادثة جديدة",
-  expandConversation: "توسيع",
-  collapseConversation: "تصغير",
   you: "أنت",
   reply: "الرد",
   generationMeta: "الجيل {generation} · {method} · {era}",
@@ -416,8 +408,6 @@ const mey: UiCopy = {
   keepMessages: "خلي الكلام",
   revisit: "عيد سؤالك الأول",
   newConversation: "هدرة جديدة",
-  expandConversation: "كبّر",
-  collapseConversation: "صغّر",
   you: "نت",
   reply: "الرد",
   generationMeta: "الطبقة {generation} · {method} · {era}",
