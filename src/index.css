@@ -44,24 +44,18 @@ html[dir="rtl"] body {
 }
 
 .evolve-shell {
-  --evolve-chat-compact-height: min(46rem, 74vh);
-  --evolve-chat-expanded-height: min(60rem, calc(100vh - 6rem));
+  --evolve-chat-height: min(60rem, calc(100vh - 6rem));
 }
 
 @supports (height: 100svh) {
   .evolve-shell {
-    --evolve-chat-compact-height: min(46rem, 74svh);
-    --evolve-chat-expanded-height: min(60rem, calc(100svh - 6rem));
+    --evolve-chat-height: min(60rem, calc(100svh - 6rem));
   }
 }
 
 #conversation {
-  height: var(--evolve-chat-compact-height);
+  height: var(--evolve-chat-height);
   max-height: 100%;
-}
-
-#conversation[data-expanded="true"] {
-  height: var(--evolve-chat-expanded-height);
 }
 
 @container (max-width: 39.999rem) {
@@ -69,15 +63,10 @@ html[dir="rtl"] body {
     max-height: 100vh;
     max-height: 100svh;
     overflow: hidden;
-    --evolve-chat-expanded-height: min(60rem, calc(100svh - 2rem));
   }
 
   .evolve-shell > main {
     overflow-y: auto;
-  }
-
-  .evolve-shell[data-chat-expanded="true"] > header {
-    display: none;
   }
 }
 
@@ -141,8 +130,7 @@ article[data-generation="5"] {
     transition:
       background-color 160ms ease,
       border-color 160ms ease,
-      box-shadow 160ms ease,
-      height 300ms ease;
+      box-shadow 160ms ease;
   }
 
   .evolve-notice {
