@@ -293,3 +293,33 @@ Measured in Chromium:
 
 Screenshots are in `C:\Users\Omar\AppData\Local\Temp\opencode\` with the
 `evolve-always-large-` prefix.
+
+## Final review fix
+
+The whole-branch review found one Important gap: the host clamp was width-gated,
+so a wide, short host (a 400px-high shell at 1280px wide, or an 800×400 iframe)
+let the panel and sidebar overflow the host box instead of scrolling.
+
+Fix:
+
+- `.evolve-shell` now has `overflow: hidden` and `.evolve-shell > main` has
+  `overflow-y: auto` at every width. A host-provided shell height is respected;
+  `main` scrolls.
+- Added `@media (max-height: 40rem)` to cap the shell at `100svh` for short,
+  wide frames. The existing width container query still caps narrow frames.
+- Added `src/app/layout.test.ts` with two contract tests: the base
+  overflow/main-scroll pair, and the short-viewport clamp.
+
+RED → GREEN: the new tests failed before the CSS change and passed after it.
+Full suite: 17 files, 131 tests pass. Browser re-verification:
+
+- 1280×720 unchanged: panel 624px, list 316px, sidebar beside, page scrolls
+  104px to the composer, `main` does not scroll internally.
+- 1280×600: shell 600px, `main` scrolls, document stays 600px.
+- 800×400 iframe: shell 398px, `main` scrolls, iframe document stays 398px.
+- Host sets the shell to 400px at 1280 wide: shell 400px, `main` scrolls,
+  page document stays 900px.
+- 418×598 and 318×598 widgets unchanged.
+
+Screenshots: `evolve-fix-1280x600.png`, `evolve-fix-wide-short-host.png`,
+`evolve-fix-widget-800x400.png`.

@@ -55,6 +55,12 @@ The app shell is the content container; `#root` is the outer query container.
   conditional one-column state.
 - `main` keeps `min-h-0`; a host that gives the shell a definite height can
   clamp it.
+- `.evolve-shell` has `overflow: hidden` and `.evolve-shell > main` has
+  `overflow-y: auto` at every width. When a host gives the shell a definite
+  height, `main` scrolls instead of the panel escaping the host box.
+- A `@media (max-height: 40rem)` clamp caps the shell at `100svh` for short,
+  wide frames. The width container query still caps narrow frames. Both rely on
+  the same base `overflow`/`main` scroll rules.
 - The panel is always `min(60rem, calc(100vh - 6rem))`, with the `svh`
   progressive enhancement:
   `min(60rem, calc(100svh - 6rem))`.
@@ -79,6 +85,9 @@ its frame:
   the sidebar below it. At 418×598 the panel is 500px with a 132px list; at
   318×598 the list is 76px, so `main` scrolls the composer into view.
 - If a host is shorter than the panel's `min-h-[22rem]` floor, `main` scrolls.
+- A wide but short frame (for example 800×400) is clamped by the
+  `max-height: 40rem` media query and scrolls `main`; the iframe document does
+  not grow past the frame.
 
 ## Removed behavior
 
@@ -108,7 +117,8 @@ its frame:
 Commands:
 
 - `npm run typecheck` — pass.
-- `npm test` — 17 files, 129 tests pass.
+- `npm test` — 17 files, 131 tests pass (129 plus the two host-clamp contract
+  tests).
 - `npm run lint` — pass.
 - `npm run build` — pass; only the pre-existing `main-*.js` chunk-size warning.
 
@@ -117,21 +127,31 @@ Browser (Chromium, dev server):
 | Surface | Panel | List | Sidebar | Overflow |
 | --- | --- | --- | --- | --- |
 | 1280×720 | 624px | 316px | beside (784 + 304px grid) | none |
+| 1280×600 | 504px | — | beside | none; `main` scrolls |
 | 390×844 | 748px | 324px | below | none |
 | Widget 418×598 | 500px | 132px | below | none; `main` scrolls |
 | Widget 318×598 | 500px | 76px | below | none; `main` scrolls |
+| Widget 800×400 | 352px | — | beside | none; `main` scrolls |
+| Host gives the shell 400px at 1280 wide | 804px | — | beside | none; `main` scrolls |
 
 - At 1280×720 the page is 1055px tall because the sidebar is taller than the
   chat; the page scrolls 104px to bring the composer fully into view.
-- At 390×844 and in both widget frames the shell is exactly the frame height and
+- At 390×844 and in the widget frames the shell is exactly the frame height and
   `main` scrolls internally. Scrolling 96–168px aligns the composer with the
   bottom of the frame.
+- A wide-short 800×400 frame is clamped by the height media query: the shell is
+  398px, `main` scrolls, and the iframe document stays at 398px.
+- A host that sets the shell to 400px at 1280 wide is respected: the shell is
+  400px, `main` scrolls, and the page document height does not change.
 - `#conversation button[aria-expanded]` is absent everywhere.
 - French, Arabic, and Hassaniya render with the expected labels and direction.
   Arabic and Hassaniya are RTL with no horizontal overflow, and the sidebar
   still occupies the second grid column (visually on the left).
 - `prefers-reduced-motion: reduce` yields `transition-duration: 0s`; the
   conversation has no height transition even when motion is allowed.
+- `src/app/layout.test.ts` guards the base `overflow: hidden` / `overflow-y:
+  auto` pair and the short-viewport clamp so the host behavior cannot silently
+  regress.
 
 Screenshots (in `C:\Users\Omar\AppData\Local\Temp\opencode\`):
 
@@ -143,3 +163,5 @@ Screenshots (in `C:\Users\Omar\AppData\Local\Temp\opencode\`):
   `evolve-always-large-widget-418-bottom.png`,
   `evolve-always-large-widget-318.png`,
   `evolve-always-large-widget-318-bottom.png`.
+- Host-clamp fix: `evolve-fix-1280x600.png`,
+  `evolve-fix-wide-short-host.png`, `evolve-fix-widget-800x400.png`.

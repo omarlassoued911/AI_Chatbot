@@ -45,6 +45,11 @@ html[dir="rtl"] body {
 
 .evolve-shell {
   --evolve-chat-height: min(60rem, calc(100vh - 6rem));
+  overflow: hidden;
+}
+
+.evolve-shell > main {
+  overflow-y: auto;
 }
 
 @supports (height: 100svh) {
@@ -62,11 +67,13 @@ html[dir="rtl"] body {
   .evolve-shell {
     max-height: 100vh;
     max-height: 100svh;
-    overflow: hidden;
   }
+}
 
-  .evolve-shell > main {
-    overflow-y: auto;
+@media (max-height: 40rem) {
+  .evolve-shell {
+    max-height: 100vh;
+    max-height: 100svh;
   }
 }
 
